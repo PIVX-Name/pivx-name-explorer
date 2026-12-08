@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name Kəşfiyyatçısı"
+  },
+  "header": {
+    "explorer": "Kəşfiyyatçı"
+  },
+  "nav": {
+    "explorer": "Kəşfiyyatçı",
+    "status": "Status",
+    "skip": "Məzmuna keçin"
+  },
+  "footer": {
+    "tagline": "PIVX Name reyestrinin açıq mənbəli kəşfiyyatçısı",
+    "register": "Ad qeydiyyatdan keçirin",
+    "docs": "Sənədlər",
+    "source": "Mənbə kodu",
+    "language": "Dil"
+  },
+  "search": {
+    "placeholder": "Ad, sahib açarı, ünvan, blok və ya tranzaksiya",
+    "button": "Axtar",
+    "title": "Axtarış",
+    "nothing": "“{text}” üçün heç nə tapılmadı.",
+    "block_detail": "Blok {block} · {count} ad dəyişikliyi",
+    "tx_detail": "{name} adının dəyişikliyi",
+    "owner_detail": "Sahib açarı: sahib olduğu və olmuş adlar",
+    "address_detail": "Ünvan: adlar ona yönəlir və ya yönəlmişdi",
+    "address_unused": "Ünvan: heç bir ad ona yönəlməyib"
+  },
+  "home": {
+    "title": "PIVX Name Kəşfiyyatçısı",
+    "subtitle": "PIVX Name reyestrinin hər adı, onun sahibi, ünvanı və hər dəyişikliyi, blok-blok; hər adın sübutu blokçeynə qarşı yoxlanılır.",
+    "search_hint": "satoshi.pivx kimi bir ad, blok hündürlüyü, blok heşi, tranzaksiya, sahib açarı və ya ps1… ünvanı yoxlayın.",
+    "stat_names": "Adlar",
+    "stat_block": "Sinxronlaşdırıldığı blok",
+    "stat_checkpoint": "Son nəzarət nöqtəsi",
+    "stat_status": "İndeksator",
+    "at_block": "{block} blokunda",
+    "latest": "Son dəyişikliklər",
+    "live": "Canlı",
+    "filter": "Əməliyyatları göstər",
+    "filter_all": "Hamısı"
+  },
+  "op": {
+    "REG": "Qeydiyyatdan keçib",
+    "UPD": "Ünvan dəyişdirilib",
+    "CHG": "Sahib dəyişdirilib",
+    "LST": "Satışa qoyulub",
+    "ULT": "Satışdan çıxarılıb",
+    "BUY": "Satın alınıb"
+  },
+  "col": {
+    "block": "Blok",
+    "block_hash": "Blok heşi",
+    "operation": "Əməliyyat",
+    "name": "Ad",
+    "owner": "Sahib",
+    "destination": "Təyinat",
+    "time": "Vaxt"
+  },
+  "kind": {
+    "name": "Ad",
+    "owner": "Sahib açarı",
+    "address": "Ünvan",
+    "block": "Blok",
+    "tx": "Tranzaksiya"
+  },
+  "activity": {
+    "empty": "Hələ dəyişiklik yoxdur.",
+    "hash_pending": "İndeksator bu blokun heşini hələ doldurmayıb",
+    "open_tx": "Tranzaksiyanı açın"
+  },
+  "name": {
+    "invalid": "Bu etibarlı ad deyil: hərf, rəqəm və defislərdən ibarət bir etiket, bir nöqtə və .pivx, .private, .secure və ya .safe zonalarından biri.",
+    "registered": "Qeydiyyatdadır",
+    "not_registered": "Qeydiyyatda deyil",
+    "for_sale": "Satışdadır · {price} {ticker}",
+    "on_sale": "Satışdadır",
+    "free": "{name} qeydiyyatda deyil. Sizin ola bilər.",
+    "register": "pivx.name saytında qeydiyyatdan keçirin",
+    "now": "İndi",
+    "price": "Qiymət",
+    "created": "Qeydiyyat bloku",
+    "updated": "Son dəyişiklik bloku",
+    "last_tx": "Son tranzaksiya",
+    "nonce": "Nonce",
+    "history": "Tarixçə",
+    "no_history": "Bu ad üçün qeydə alınmış dəyişiklik yoxdur."
+  },
+  "verify": {
+    "checking": "Sübut yoxlanılır…",
+    "checking_text": "Adın Merkle sübutu qatlanır və {chain} şəbəkəsindən onun kökünün lövbərlənib-lövbərlənmədiyi soruşulur.",
+    "verified": "Blokçeyndə təsdiqlənib",
+    "verified_text": "Adın Merkle sübutu indeksatorun verdiyi kökə qatlanır və {chain} üzərindəki lövbər müqaviləsi bu kökü qəbul edir. Brauzerinizdə yoxlanılıb: bu sayta və ya indeksatora etibar etməyə ehtiyac yoxdur.",
+    "mismatch": "Sübut uyğun gəlmir",
+    "mismatch_text": "İndeksatorun verdiyi Merkle sübutu onun göstərdiyi kökə qatlanmır. Bu cavaba etibar etməyin; status səhifəsində başqa indeksator yoxlayın.",
+    "unanchored": "Kök lövbərlənməyib",
+    "unanchored_text": "{chain} üzərindəki lövbər müqaviləsi bu sübutun kökünü qəbul etmir. İndeksator bir anlıq son nöqtələrdən irəlidə ola və ya blokçeyni izləməyə bilər: yenidən yoxlayın və ya başqa indeksator seçin.",
+    "unchecked": "Yoxlamaq mümkün olmadı",
+    "unchecked_text": "Kökü yoxlamaq üçün kifayət qədər {chain} son nöqtəsi cavab vermədi. Sübutun özü düzgündür; bir azdan yenidən yoxlayın.",
+    "again": "Yenidən yoxla",
+    "root": "Kök",
+    "checkpoint": "Nəzarət nöqtəsi",
+    "checkpoint_value": "{block} blokunda #{idx}",
+    "evm_block": "Oxunduğu EVM bloku",
+    "contract": "Lövbər müqaviləsi"
+  },
+  "owner": {
+    "subtitle": "Sahib açarı adları pul kisəsinin sikkələri saxladığı kimi saxlayır: onun gizli açarına sahib olan onları dəyişə bilər.",
+    "invalid": "Bu etibarlı sahib açarı deyil: 64 onaltılıq rəqəm.",
+    "names": "İndi sahib olduğu adlar",
+    "no_names": "Bu açar indi heç bir ada sahib deyil.",
+    "activity": "Dəyişikliklər",
+    "activity_note": "Bu açar bir ada sahib olduğu müddətdə həmin adın hər dəyişikliyi və ondan adı alan dəyişiklik."
+  },
+  "address": {
+    "subtitle": "Adların yönəldiyi qorunan PIVX ünvanı: bu adlara edilən ödənişlər bura gəlir.",
+    "invalid": "Bu etibarlı qorunan PIVX ünvanı deyil.",
+    "names": "İndi bura yönələn adlar",
+    "no_names": "İndi heç bir ad bu ünvana yönəlmir.",
+    "activity_note": "Ad bura yönəldiyi müddətdə onun hər dəyişikliyi və adı buradan başqa yerə yönəldən dəyişiklik."
+  },
+  "block": {
+    "invalid": "Bu nə blok hündürlüyü, nə də blok heşidir.",
+    "changes": "Bu blokdakı ad dəyişiklikləri",
+    "empty": "Bu blokda heç bir ad dəyişməyib.",
+    "empty_hash": "Bu heşə malik blokda heç bir ad dəyişməyib və ya indeksator heşi hələ doldurmayıb: blokun hündürlüyünü yoxlayın.",
+    "hash": "Heş",
+    "height": "Hündürlük"
+  },
+  "tx": {
+    "invalid": "Bu etibarlı tranzaksiya identifikatoru deyil: 64 onaltılıq rəqəm.",
+    "none": "Bu tranzaksiya heç bir adı dəyişməyib. Bu, PIVX Name əmri olmaya, ya da reyestrin rədd etdiyi əmr ola bilər.",
+    "owner_before": "Əvvəlki sahib",
+    "owner_after": "Sonrakı sahib",
+    "destination_before": "Əvvəlki təyinat",
+    "destination_after": "Sonrakı təyinat",
+    "paid": "Ödənilən qiymət",
+    "summary": {
+      "REG": "{name} qeydiyyatdan keçirildi.",
+      "UPD": "{name} başqa ünvana yönəldildi.",
+      "CHG": "{name} başqa sahibə verildi.",
+      "LST": "{name} satışa qoyuldu.",
+      "ULT": "{name} satışdan çıxarıldı.",
+      "BUY": "{name} sahibindən satın alındı."
+    }
+  },
+  "status": {
+    "kind": "Status",
+    "title": "Şəbəkə statusu",
+    "subtitle": "Bu kəşfiyyatçının oxuduğu indeksator və onun tabe olduğu blokçeyn.",
+    "indexer": "İndeksator",
+    "custom": "Başqa indeksator…",
+    "use": "İstifadə et",
+    "indexer_note": "Kəşfiyyatçı yalnız indeksatorun açıq API-sini oxuyur. İstənilən PIVX Name indeksatoru uyğundur: hər sübut yenə də blokçeynə qarşı yoxlanılır.",
+    "bad_url": "İndeksatorun ünvanını daxil edin, məsələn https://indexer.example.org",
+    "switched": "İndi {url} oxunur",
+    "indexer_state": "İndeksator",
+    "synced": "Sinxrondur",
+    "synced_text": "İndeksatorun kökü blokçeyndə sonuncu lövbərlənmiş kökdür.",
+    "catching_up": "Yetişir",
+    "catching_up_text": "İndeksator hələ sonuncu lövbərlənmiş nəzarət nöqtəsinə çatmayıb. Bu arada əvvəlkinin vəziyyətini təqdim edir.",
+    "stopped": "Dayanıb",
+    "stopped_text": "İndeksator qayda dəyişikliyindən və ya geri qaytarmadan sonra operatorunu gözləyir. O, malik olduğu vəziyyəti təqdim edir.",
+    "last_block": "Sinxronlaşdırıldığı blok",
+    "last_checkpoint": "Son nəzarət nöqtəsi",
+    "indexer_root": "İndeksatorun kökü",
+    "anchored_root": "Lövbərlənmiş kök (indeksatorun oxuduğu kimi)",
+    "epoch": "Lövbər epoxası",
+    "names": "Adlar",
+    "zones": "Zonalar",
+    "registrar": "Registratorun ünvanı",
+    "viewing_key": "Registratorun baxış açarı",
+    "registrar_note": "Hər əmr registratorun ünvanına ödənişdir. Onun baxış açarı ilə hər kəs hamısını oxuya və reyestri müstəqil şəkildə yenidən qura bilər.",
+    "chain": "Blokçeyndə",
+    "reading_chain": "Lövbər müqaviləsi oxunur…",
+    "chain_root": "İndi lövbərlənmiş kök",
+    "compare": "İndeksator",
+    "matches": "Bu kökü təqdim edir",
+    "behind": "Əvvəlki lövbərlənmiş kökü təqdim edir",
+    "not_anchored": "Müqavilənin qəbul etmədiyi kökü təqdim edir",
+    "unknown": "Müqayisə etmək mümkün olmadı",
+    "chain_error": "Lövbər müqaviləsini oxumaq üçün kifayət qədər son nöqtə cavab vermədi.",
+    "quorum_note": "Brauzerinizdə {total} açıq son nöqtədən oxunub, onlardan {count} razılaşmalıdır.",
+    "checkpoints": "Son nəzarət nöqtələri",
+    "cp_idx": "Nəzarət nöqtəsi",
+    "cp_root": "Kök",
+    "no_checkpoints": "Hələ nəzarət nöqtəsi yoxdur."
+  },
+  "common": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copy_failed": "Kopyalamaq mümkün olmadı",
+    "loading": "Yüklənir…",
+    "load_more": "Daha çox yüklə",
+    "retry": "Yenidən cəhd et",
+    "view_on": "{site} saytında bax"
+  },
+  "error": {
+    "unreachable": "İndeksatora qoşulmaq mümkün deyil. Bağlantınızı yoxlayın və ya status səhifəsində başqa indeksator seçin.",
+    "timeout": "İndeksator cavab vermək üçün çox uzun vaxt sərf etdi.",
+    "rate_limited": "İndeksatora çox sayda sorğu göndərildi: bir az gözləyib yenidən cəhd edin.",
+    "bad_answer": "İndeksator bu kəşfiyyatçının oxuya bilmədiyi cavab verdi.",
+    "updating": "İndeksator adları yeniləyir: bir azdan yenidən cəhd edin.",
+    "wrong_value": "İndeksator bu sorğunu rədd etdi.",
+    "indexer": "İndeksatorun cavabı: {message}",
+    "page": "Bu səhifəni göstərmək mümkün olmadı."
+  },
+  "notfound": {
+    "title": "Tapılmadı",
+    "text": "Burada belə səhifə yoxdur.",
+    "home": "Kəşfiyyatçıya qayıdın"
+  }
+}

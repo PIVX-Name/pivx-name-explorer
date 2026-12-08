@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- No inline script or style anywhere, so none is allowed. connect-src takes any https
+         endpoint: the indexer is the visitor's pick (see the status page) and the anchor contract
+         is read from several public EVM endpoints (js/config.js). The page holds nothing secret. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+    <title data-i18n="site.title">PIVX Name Explorer</title>
+    <meta name="description" content="Explore the PIVX Name registry: every name, owner key, destination address and change, block by block, with each name's proof checked against the chain.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://explorer.pivx.name/">
+
+    <meta name="theme-color" content="#a855f7">
+    <meta name="application-name" content="PIVX Name Explorer">
+    <meta name="apple-mobile-web-app-title" content="PIVX Name Explorer">
+    <meta name="msapplication-TileColor" content="#0d0614">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://explorer.pivx.name/">
+    <meta property="og:site_name" content="PIVX Name">
+    <meta property="og:title" content="PIVX Name Explorer">
+    <meta property="og:description" content="Every name, owner key, destination address and change of the PIVX Name registry, with each name's proof checked against the chain.">
+    <meta property="og:image" content="https://explorer.pivx.name/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preload" href="/css/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tailwind.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/app.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <a href="#view" class="skip-link" data-i18n="nav.skip">Skip to content</a>
+
+    <header class="sticky top-0 z-40">
+        <div class="header-bg"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="/" data-link class="flex items-center gap-3 group" aria-label="PIVX Name Explorer">
+                <span class="logo-mark">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="84 81 372 375" width="26" height="26" class="w-full h-full overflow-visible" aria-hidden="true">
+                        <g transform="translate(60, 60) scale(0.76)"><path fill="#ffffff" d="M408 67.5c0-5.9-4.3-10.9-10.1-11.8L221.8 27.5c-.6-.1-1.3-.2-1.9-.2h-.1c-.5 0-1.6.1-1.8.1L58.7 52.9l-17.1 2.7c-5.8.9-10.1 5.9-10.1 11.8v257.1c0 60.2 126.2 124 183.8 147.3 1.1.4 2.2.7 3.3.8.4 0 .8.1 1.1.1 1.5 0 3-.3 4.4-.9 32.9-13.2 88-39.6 129.2-71 3.2-2.5 6.6-5 9.6-7.5 11.6-9.5 21.7-19.4 29.4-29.5 2.3-3.1 6.6-9.8 7.7-11.7 2-3.6 3.6-7.2 4.9-10.8 1.9-5.4 2.9-10.9 2.9-16.4V67.5h.2zM393.6 319c0 1.3-.1 2.5-.2 3.8-.4 3.8-1.2 7.6-2.5 11.3-1.2 3.4-2.7 6.7-4.5 10-1 1.8-5 8-7.1 10.8-7.1 9.3-16.4 18.5-27.2 27.3-2.7 2.3-5.9 4.6-8.9 7-38 29-89 53.4-119.3 65.6-1.3.5-2.7.8-4.1.8-1.4 0-2.8-.3-4.1-.8C162.5 433.3 46 374.5 46 318.8V81.4c0-5.4 3.9-10 9.3-10.9L71 68l147.1-23.5c.6-.1 1.2-.1 1.7-.1.6 0 1.2 0 1.7.1L374.8 69l9.5 1.5c2.7.4 5 1.8 6.7 3.7.4.5.8 1 1.1 1.6.6 1.1 1.1 2.3 1.3 3.6.1.6.2 1.3.2 2V319z"></path><path fill="#ffffff" d="M232.8 199.2c6.8 0 12.3-5.5 12.3-12.3s-5.5-12.3-12.3-12.3h-95c-1 0-1.7.8-1.7 1.7v10.6c0 6.6 5.2 12 11.7 12.4l85-.1z"></path><path fill="#ffffff" d="M256.2 102.7H155.6c-1 0-1.7.8-1.7 1.7V115c0 6.6 5.2 12 11.7 12.4l85.5-.2c3.2 0 6.1.1 6.1.1 31.5 1.5 56.6 27.7 56.6 59.6 0 32.2-25.6 58.3-57.5 59.3h-90c-.6 0-1.2 0-1.8.1-5.6.8-10 5.5-10.4 11.3v121.5c0 1 .8 1.7 1.7 1.7h10.6c6.6 0 12-5.2 12.4-11.7v-96.7c0-.8.8-1.5 1.6-1.5l77.7-.1c6.7-.3 13.2-1.4 19.4-3.1 35.3-10.1 61.1-42.4 61.1-80.9-.2-45.8-36.8-83-82.4-84.1z"></path><g transform="translate(320, 320)"><circle cx="90" cy="90" r="100" fill="#a855f7" stroke="#6b21a8" stroke-width="20"/><circle cx="50" cy="90" r="20" fill="#ffffff"/><circle cx="130" cy="60" r="20" fill="#ffffff"/><circle cx="110" cy="130" r="20" fill="#ffffff"/><line x1="50" y1="90" x2="130" y2="60" stroke="#ffffff" stroke-width="12"/><line x1="50" y1="90" x2="110" y2="130" stroke="#ffffff" stroke-width="12"/><line x1="130" y1="60" x2="110" y2="130" stroke="#ffffff" stroke-width="12"/></g></g>
+                    </svg>
+                </span>
+                <span class="flex items-baseline gap-2">
+                    <span class="text-lg sm:text-xl font-bold tracking-tight brand-text">PIVX Name</span>
+                    <span class="explorer-tag" data-i18n="header.explorer">Explorer</span>
+                </span>
+            </a>
+
+            <div id="headerSearchWrap" class="hidden order-last w-full md:order-none md:w-auto md:flex-1 md:max-w-xl">
+                <form id="headerSearch" class="search-form" role="search" autocomplete="off">
+                    <span class="search-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg></span>
+                    <input type="search" name="q" spellcheck="false" autocapitalize="off" maxlength="128" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.placeholder">
+                    <button type="submit" class="search-submit" data-i18n="search.button">Search</button>
+                </form>
+            </div>
+
+            <nav class="ml-auto flex items-center gap-1 text-sm font-medium" aria-label="Main">
+                <a href="/" data-link data-nav class="nav-link" data-i18n="nav.explorer">Explorer</a>
+                <a href="/status" data-link data-nav class="nav-link" data-i18n="nav.status">Status</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="view" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10" tabindex="-1">
+        <div class="flex justify-center py-24"><span class="spinner"></span></div>
+    </main>
+
+    <footer class="glass mt-16 py-6 px-4 sm:px-6 relative">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <div class="text-white/60 text-center md:text-left">
+                &copy; <span id="year"></span> PIVX Name · <span data-i18n="footer.tagline">An open-source explorer of the PIVX Name registry</span>
+                <span id="appVersion" class="ml-1 text-white/30 font-mono text-xs"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-5 font-medium">
+                <div class="flex gap-5">
+                    <a href="https://pivx.name/app" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-purple-300 transition-colors" data-i18n="footer.register">Register a name</a>
+                    <a href="https://docs.pivx.name" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-purple-300 transition-colors" data-i18n="footer.docs">Docs</a>
+                    <a href="https://github.com/PIVX-Name/pivx-name-explorer" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-purple-300 transition-colors" data-i18n="footer.source">Source code</a>
+                </div>
+                <div class="lang-select">
+                    <select id="langSelect" data-i18n-aria="footer.language"></select>
+                    <svg class="w-3.5 h-3.5 text-purple-300/60 absolute right-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

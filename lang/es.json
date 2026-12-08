@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "Explorador de PIVX Name"
+  },
+  "header": {
+    "explorer": "Explorador"
+  },
+  "nav": {
+    "explorer": "Explorador",
+    "status": "Estado",
+    "skip": "Saltar al contenido"
+  },
+  "footer": {
+    "tagline": "Un explorador de código abierto del registro PIVX Name",
+    "register": "Registrar un nombre",
+    "docs": "Documentación",
+    "source": "Código fuente",
+    "language": "Idioma"
+  },
+  "search": {
+    "placeholder": "Nombre, clave del propietario, dirección, bloque o transacción",
+    "button": "Buscar",
+    "title": "Búsqueda",
+    "nothing": "No se encontró nada para «{text}».",
+    "block_detail": "Bloque {block} · {count} cambio(s) de nombres",
+    "tx_detail": "Un cambio de {name}",
+    "owner_detail": "Clave del propietario: los nombres que tiene y tuvo",
+    "address_detail": "Dirección: hay o hubo nombres que apuntan a ella",
+    "address_unused": "Dirección: ningún nombre ha apuntado a ella"
+  },
+  "home": {
+    "title": "Explorador de PIVX Name",
+    "subtitle": "Cada nombre del registro PIVX Name, su propietario, su dirección y cada cambio, bloque a bloque, con la prueba de cada nombre comprobada contra la cadena.",
+    "search_hint": "Prueba con un nombre como satoshi.pivx, una altura de bloque, un hash de bloque, una transacción, una clave de propietario o una dirección ps1….",
+    "stat_names": "Nombres",
+    "stat_block": "Sincronizado hasta el bloque",
+    "stat_checkpoint": "Último punto de control",
+    "stat_status": "Indexador",
+    "at_block": "en el bloque {block}",
+    "latest": "Últimos cambios",
+    "live": "En vivo",
+    "filter": "Mostrar operaciones",
+    "filter_all": "Todas"
+  },
+  "op": {
+    "REG": "Registrado",
+    "UPD": "Dirección cambiada",
+    "CHG": "Propietario cambiado",
+    "LST": "Puesto a la venta",
+    "ULT": "Retirado de la venta",
+    "BUY": "Comprado"
+  },
+  "col": {
+    "block": "Bloque",
+    "block_hash": "Hash del bloque",
+    "operation": "Operación",
+    "name": "Nombre",
+    "owner": "Propietario",
+    "destination": "Destino",
+    "time": "Hora"
+  },
+  "kind": {
+    "name": "Nombre",
+    "owner": "Clave del propietario",
+    "address": "Dirección",
+    "block": "Bloque",
+    "tx": "Transacción"
+  },
+  "activity": {
+    "empty": "Todavía no hay cambios.",
+    "hash_pending": "El indexador aún no ha completado el hash de este bloque",
+    "open_tx": "Abrir la transacción"
+  },
+  "name": {
+    "invalid": "Este no es un nombre válido: una etiqueta de letras, dígitos y guiones, un punto y una de las zonas .pivx, .private, .secure o .safe.",
+    "registered": "Registrado",
+    "not_registered": "No registrado",
+    "for_sale": "En venta · {price} {ticker}",
+    "on_sale": "En venta",
+    "free": "{name} no está registrado. Puede ser tuyo.",
+    "register": "Regístralo en pivx.name",
+    "now": "Ahora",
+    "price": "Precio",
+    "created": "Registrado en el bloque",
+    "updated": "Último cambio en el bloque",
+    "last_tx": "Última transacción",
+    "nonce": "Nonce",
+    "history": "Historial",
+    "no_history": "No hay cambios registrados para este nombre."
+  },
+  "verify": {
+    "checking": "Comprobando la prueba…",
+    "checking_text": "Plegando la prueba de Merkle del nombre y preguntando a {chain} si su raíz está anclada.",
+    "verified": "Verificado en la cadena",
+    "verified_text": "La prueba de Merkle del nombre se pliega en la raíz que dio el indexador, y el contrato ancla en {chain} acepta esa raíz. Comprobado en tu navegador: no hace falta confiar en este sitio ni en el indexador.",
+    "mismatch": "La prueba no coincide",
+    "mismatch_text": "La prueba de Merkle que dio el indexador no se pliega en la raíz que indicó. No confíes en esta respuesta; prueba con otro indexador en la página de estado.",
+    "unanchored": "La raíz no está anclada",
+    "unanchored_text": "El contrato ancla en {chain} no acepta la raíz de esta prueba. Puede que el indexador vaya un momento por delante de los endpoints o que no siga la cadena: vuelve a comprobarlo o prueba con otro indexador.",
+    "unchecked": "No se pudo comprobar",
+    "unchecked_text": "Respondieron muy pocos endpoints de {chain} para comprobar la raíz. La prueba en sí se pliega correctamente; vuelve a comprobarlo en un momento.",
+    "again": "Comprobar de nuevo",
+    "root": "Raíz",
+    "checkpoint": "Punto de control",
+    "checkpoint_value": "#{idx} en el bloque {block}",
+    "evm_block": "Leído en el bloque EVM",
+    "contract": "Contrato ancla"
+  },
+  "owner": {
+    "subtitle": "Una clave de propietario tiene nombres como una billetera tiene monedas: quien tenga su clave secreta puede cambiarlos.",
+    "invalid": "Esta no es una clave de propietario válida: 64 dígitos hexadecimales.",
+    "names": "Nombres que tiene ahora",
+    "no_names": "Esta clave no tiene ningún nombre ahora.",
+    "activity": "Cambios",
+    "activity_note": "Cada cambio de un nombre mientras esta clave lo tenía, y el cambio que le quitó un nombre."
+  },
+  "address": {
+    "subtitle": "Una dirección blindada de PIVX a la que apuntan nombres: los pagos a esos nombres llegan aquí.",
+    "invalid": "Esta no es una dirección blindada de PIVX válida.",
+    "names": "Nombres que apuntan aquí ahora",
+    "no_names": "Ningún nombre apunta a esta dirección ahora.",
+    "activity_note": "Cada cambio de un nombre mientras apuntaba aquí, y el cambio que hizo que un nombre dejara de apuntar aquí."
+  },
+  "block": {
+    "invalid": "Esto no es ni una altura de bloque ni un hash de bloque.",
+    "changes": "Cambios de nombres en este bloque",
+    "empty": "Ningún nombre cambió en este bloque.",
+    "empty_hash": "Ningún nombre cambió en un bloque con este hash, o el indexador aún no ha completado el hash: prueba con la altura del bloque.",
+    "hash": "Hash",
+    "height": "Altura"
+  },
+  "tx": {
+    "invalid": "Este no es un id de transacción válido: 64 dígitos hexadecimales.",
+    "none": "Esta transacción no cambió ningún nombre. Puede que no sea un comando de PIVX Name, o que sea uno que el registro rechazó.",
+    "owner_before": "Propietario antes",
+    "owner_after": "Propietario después",
+    "destination_before": "Destino antes",
+    "destination_after": "Destino después",
+    "paid": "Precio pagado",
+    "summary": {
+      "REG": "{name} fue registrado.",
+      "UPD": "{name} pasó a apuntar a otra dirección.",
+      "CHG": "{name} fue entregado a otro propietario.",
+      "LST": "{name} fue puesto a la venta.",
+      "ULT": "{name} fue retirado de la venta.",
+      "BUY": "{name} fue comprado a su propietario."
+    }
+  },
+  "status": {
+    "kind": "Estado",
+    "title": "Estado de la red",
+    "subtitle": "El indexador que lee este explorador y la cadena ante la que responde.",
+    "indexer": "Indexador",
+    "custom": "Otro indexador…",
+    "use": "Usar",
+    "indexer_note": "El explorador solo lee la API pública del indexador. Sirve cualquier indexador de PIVX Name: cada prueba se comprueba contra la cadena de todos modos.",
+    "bad_url": "Introduce la dirección del indexador, por ejemplo https://indexer.example.org",
+    "switched": "Ahora se lee {url}",
+    "indexer_state": "Indexador",
+    "synced": "Sincronizado",
+    "synced_text": "La raíz del indexador es la última anclada en la cadena.",
+    "catching_up": "Poniéndose al día",
+    "catching_up_text": "El indexador aún no ha llegado al último punto de control anclado. Mientras tanto sirve el estado de uno anterior.",
+    "stopped": "Detenido",
+    "stopped_text": "El indexador espera a su operador tras un cambio de reglas o una reversión. Sirve el estado que tiene.",
+    "last_block": "Sincronizado hasta el bloque",
+    "last_checkpoint": "Último punto de control",
+    "indexer_root": "Raíz del indexador",
+    "anchored_root": "Raíz anclada (según la lee el indexador)",
+    "epoch": "Época del ancla",
+    "names": "Nombres",
+    "zones": "Zonas",
+    "registrar": "Dirección del registrador",
+    "viewing_key": "Clave de visualización del registrador",
+    "registrar_note": "Cada comando es un pago a la dirección del registrador. Con su clave de visualización cualquiera puede leerlos todos y reconstruir el registro por su cuenta.",
+    "chain": "En la cadena",
+    "reading_chain": "Leyendo el contrato ancla…",
+    "chain_root": "Raíz anclada ahora",
+    "compare": "El indexador",
+    "matches": "Sirve esta raíz",
+    "behind": "Sirve una raíz anclada anterior",
+    "not_anchored": "Sirve una raíz que el contrato no acepta",
+    "unknown": "No se pudo comparar",
+    "chain_error": "Respondieron muy pocos endpoints para leer el contrato ancla.",
+    "quorum_note": "Leído en tu navegador desde {total} endpoints públicos, de los cuales {count} deben coincidir.",
+    "checkpoints": "Últimos puntos de control",
+    "cp_idx": "Punto de control",
+    "cp_root": "Raíz",
+    "no_checkpoints": "Todavía no hay puntos de control."
+  },
+  "common": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copy_failed": "No se pudo copiar",
+    "loading": "Cargando…",
+    "load_more": "Cargar más",
+    "retry": "Reintentar",
+    "view_on": "Ver en {site}"
+  },
+  "error": {
+    "unreachable": "No se puede contactar con el indexador. Comprueba tu conexión o elige otro indexador en la página de estado.",
+    "timeout": "El indexador tardó demasiado en responder.",
+    "rate_limited": "Demasiadas solicitudes al indexador: espera un momento y vuelve a intentarlo.",
+    "bad_answer": "El indexador dio una respuesta que este explorador no puede leer.",
+    "updating": "El indexador está actualizando los nombres: vuelve a intentarlo en un momento.",
+    "wrong_value": "El indexador rechazó esta solicitud.",
+    "indexer": "El indexador respondió: {message}",
+    "page": "No se pudo mostrar esta página."
+  },
+  "notfound": {
+    "title": "No encontrado",
+    "text": "Aquí no existe esa página.",
+    "home": "Volver al explorador"
+  }
+}

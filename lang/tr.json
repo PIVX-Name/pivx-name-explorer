@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name Gezgini"
+  },
+  "header": {
+    "explorer": "Gezgin"
+  },
+  "nav": {
+    "explorer": "Gezgin",
+    "status": "Durum",
+    "skip": "İçeriğe geç"
+  },
+  "footer": {
+    "tagline": "PIVX Name kaydının açık kaynaklı gezgini",
+    "register": "İsim kaydet",
+    "docs": "Belgeler",
+    "source": "Kaynak kod",
+    "language": "Dil"
+  },
+  "search": {
+    "placeholder": "İsim, sahip anahtarı, adres, blok veya işlem",
+    "button": "Ara",
+    "title": "Arama",
+    "nothing": "“{text}” için hiçbir şey bulunamadı.",
+    "block_detail": "Blok {block} · {count} isim değişikliği",
+    "tx_detail": "{name} için bir değişiklik",
+    "owner_detail": "Sahip anahtarı: sahip olduğu ve olduğu isimler",
+    "address_detail": "Adres: isimler ona yönleniyor veya yönlendi",
+    "address_unused": "Adres: hiçbir isim ona yönlenmedi"
+  },
+  "home": {
+    "title": "PIVX Name Gezgini",
+    "subtitle": "PIVX Name kaydındaki her isim, sahibi, adresi ve her değişikliği, blok blok; her ismin kanıtı zincire karşı doğrulanır.",
+    "search_hint": "satoshi.pivx gibi bir isim, bir blok yüksekliği, bir blok hash'i, bir işlem, bir sahip anahtarı veya bir ps1… adresi deneyin.",
+    "stat_names": "İsimler",
+    "stat_block": "Senkronize olunan blok",
+    "stat_checkpoint": "Son kontrol noktası",
+    "stat_status": "Dizinleyici",
+    "at_block": "{block} numaralı blokta",
+    "latest": "Son değişiklikler",
+    "live": "Canlı",
+    "filter": "İşlemleri göster",
+    "filter_all": "Tümü"
+  },
+  "op": {
+    "REG": "Kaydedildi",
+    "UPD": "Adres değişti",
+    "CHG": "Sahip değişti",
+    "LST": "Satışa çıkarıldı",
+    "ULT": "Satıştan kaldırıldı",
+    "BUY": "Satın alındı"
+  },
+  "col": {
+    "block": "Blok",
+    "block_hash": "Blok hash'i",
+    "operation": "İşlem türü",
+    "name": "İsim",
+    "owner": "Sahip",
+    "destination": "Hedef",
+    "time": "Zaman"
+  },
+  "kind": {
+    "name": "İsim",
+    "owner": "Sahip anahtarı",
+    "address": "Adres",
+    "block": "Blok",
+    "tx": "İşlem"
+  },
+  "activity": {
+    "empty": "Henüz değişiklik yok.",
+    "hash_pending": "Dizinleyici bu bloğun hash'ini henüz doldurmadı",
+    "open_tx": "İşlemi aç"
+  },
+  "name": {
+    "invalid": "Bu geçerli bir isim değil: harf, rakam ve tirelerden oluşan bir etiket, bir nokta ve .pivx, .private, .secure veya .safe bölgelerinden biri.",
+    "registered": "Kayıtlı",
+    "not_registered": "Kayıtlı değil",
+    "for_sale": "Satılık · {price} {ticker}",
+    "on_sale": "Satılık",
+    "free": "{name} kayıtlı değil. Sizin olabilir.",
+    "register": "pivx.name üzerinde kaydedin",
+    "now": "Şu an",
+    "price": "Fiyat",
+    "created": "Kaydedildiği blok",
+    "updated": "Son değiştiği blok",
+    "last_tx": "Son işlem",
+    "nonce": "Nonce",
+    "history": "Geçmiş",
+    "no_history": "Bu isim için kayıtlı değişiklik yok."
+  },
+  "verify": {
+    "checking": "Kanıt kontrol ediliyor…",
+    "checking_text": "İsmin Merkle kanıtı katlanıyor ve {chain} ağına kökünün çapalanıp çapalanmadığı soruluyor.",
+    "verified": "Zincir üzerinde doğrulandı",
+    "verified_text": "İsmin Merkle kanıtı dizinleyicinin verdiği köke katlanıyor ve {chain} üzerindeki çapa sözleşmesi bu kökü kabul ediyor. Tarayıcınızda doğrulandı: bu siteye veya dizinleyiciye güvenmeniz gerekmez.",
+    "mismatch": "Kanıt eşleşmiyor",
+    "mismatch_text": "Dizinleyicinin verdiği Merkle kanıtı, belirttiği köke katlanmıyor. Bu yanıta güvenmeyin; durum sayfasından başka bir dizinleyici deneyin.",
+    "unanchored": "Kök çapalanmamış",
+    "unanchored_text": "{chain} üzerindeki çapa sözleşmesi bu kanıtın kökünü kabul etmiyor. Dizinleyici uç noktaların bir anlığına önünde olabilir ya da zinciri takip etmiyor olabilir: tekrar kontrol edin veya başka bir dizinleyici deneyin.",
+    "unchecked": "Kontrol edilemedi",
+    "unchecked_text": "Kökü kontrol etmek için yeterli sayıda {chain} uç noktası yanıt vermedi. Kanıtın kendisi tutarlı; birazdan tekrar kontrol edin.",
+    "again": "Tekrar kontrol et",
+    "root": "Kök",
+    "checkpoint": "Kontrol noktası",
+    "checkpoint_value": "{block} numaralı blokta #{idx}",
+    "evm_block": "Okunduğu EVM bloğu",
+    "contract": "Çapa sözleşmesi"
+  },
+  "owner": {
+    "subtitle": "Bir sahip anahtarı, bir cüzdanın coin tutması gibi isim tutar: gizli anahtarına sahip olan onları değiştirebilir.",
+    "invalid": "Bu geçerli bir sahip anahtarı değil: 64 onaltılık basamak.",
+    "names": "Şu an sahip olduğu isimler",
+    "no_names": "Bu anahtar şu an hiçbir isme sahip değil.",
+    "activity": "Değişiklikler",
+    "activity_note": "Bu anahtar bir isme sahipken o ismin her değişikliği ve ondan bir ismi alan değişiklik."
+  },
+  "address": {
+    "subtitle": "İsimlerin yönlendiği korumalı bir PIVX adresi: bu isimlere yapılan ödemeler buraya gelir.",
+    "invalid": "Bu geçerli bir korumalı PIVX adresi değil.",
+    "names": "Şu an buraya yönlenen isimler",
+    "no_names": "Şu an hiçbir isim bu adrese yönlenmiyor.",
+    "activity_note": "Bir isim buraya yönlenirken o ismin her değişikliği ve bir ismi buradan başka yere yönlendiren değişiklik."
+  },
+  "block": {
+    "invalid": "Bu ne bir blok yüksekliği ne de bir blok hash'i.",
+    "changes": "Bu bloktaki isim değişiklikleri",
+    "empty": "Bu blokta hiçbir isim değişmedi.",
+    "empty_hash": "Bu hash'e sahip bir blokta hiçbir isim değişmedi ya da dizinleyici hash'i henüz doldurmadı: bloğun yüksekliğini deneyin.",
+    "hash": "Hash",
+    "height": "Yükseklik"
+  },
+  "tx": {
+    "invalid": "Bu geçerli bir işlem kimliği değil: 64 onaltılık basamak.",
+    "none": "Bu işlem hiçbir ismi değiştirmedi. Bir PIVX Name komutu olmayabilir ya da kaydın reddettiği bir komut olabilir.",
+    "owner_before": "Önceki sahip",
+    "owner_after": "Sonraki sahip",
+    "destination_before": "Önceki hedef",
+    "destination_after": "Sonraki hedef",
+    "paid": "Ödenen fiyat",
+    "summary": {
+      "REG": "{name} kaydedildi.",
+      "UPD": "{name} başka bir adrese yönlendirildi.",
+      "CHG": "{name} başka bir sahibe verildi.",
+      "LST": "{name} satışa çıkarıldı.",
+      "ULT": "{name} satıştan kaldırıldı.",
+      "BUY": "{name} sahibinden satın alındı."
+    }
+  },
+  "status": {
+    "kind": "Durum",
+    "title": "Ağ durumu",
+    "subtitle": "Bu gezginin okuduğu dizinleyici ve onun bağlı olduğu zincir.",
+    "indexer": "Dizinleyici",
+    "custom": "Başka bir dizinleyici…",
+    "use": "Kullan",
+    "indexer_note": "Gezgin yalnızca dizinleyicinin herkese açık API'sini okur. Herhangi bir PIVX Name dizinleyicisi olur: her kanıt yine de zincire karşı doğrulanır.",
+    "bad_url": "Dizinleyicinin adresini girin, örneğin https://indexer.example.org",
+    "switched": "Artık {url} okunuyor",
+    "indexer_state": "Dizinleyici",
+    "synced": "Senkronize",
+    "synced_text": "Dizinleyicinin kökü, zincirde en son çapalanan köktür.",
+    "catching_up": "Yetişiyor",
+    "catching_up_text": "Dizinleyici son çapalanan kontrol noktasına henüz ulaşmadı. Bu arada daha önceki birinin durumunu sunuyor.",
+    "stopped": "Durdu",
+    "stopped_text": "Dizinleyici bir kural değişikliği veya geri alma sonrasında operatörünü bekliyor. Elindeki durumu sunuyor.",
+    "last_block": "Senkronize olunan blok",
+    "last_checkpoint": "Son kontrol noktası",
+    "indexer_root": "Dizinleyicinin kökü",
+    "anchored_root": "Çapalanmış kök (dizinleyicinin okuduğu şekliyle)",
+    "epoch": "Çapa dönemi",
+    "names": "İsimler",
+    "zones": "Bölgeler",
+    "registrar": "Kayıt operatörünün adresi",
+    "viewing_key": "Kayıt operatörünün görüntüleme anahtarı",
+    "registrar_note": "Her komut, kayıt operatörünün adresine yapılan bir ödemedir. Görüntüleme anahtarıyla herkes hepsini okuyabilir ve kaydı bağımsız olarak yeniden oluşturabilir.",
+    "chain": "Zincir üzerinde",
+    "reading_chain": "Çapa sözleşmesi okunuyor…",
+    "chain_root": "Şu an çapalanmış kök",
+    "compare": "Dizinleyici",
+    "matches": "Bu kökü sunuyor",
+    "behind": "Daha önce çapalanmış bir kökü sunuyor",
+    "not_anchored": "Sözleşmenin kabul etmediği bir kökü sunuyor",
+    "unknown": "Karşılaştırılamadı",
+    "chain_error": "Çapa sözleşmesini okumak için yeterli sayıda uç nokta yanıt vermedi.",
+    "quorum_note": "Tarayıcınızda {total} herkese açık uç noktadan okundu; bunlardan {count} tanesi aynı fikirde olmalı.",
+    "checkpoints": "Son kontrol noktaları",
+    "cp_idx": "Kontrol noktası",
+    "cp_root": "Kök",
+    "no_checkpoints": "Henüz kontrol noktası yok."
+  },
+  "common": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copy_failed": "Kopyalanamadı",
+    "loading": "Yükleniyor…",
+    "load_more": "Daha fazla yükle",
+    "retry": "Tekrar dene",
+    "view_on": "{site} üzerinde görüntüle"
+  },
+  "error": {
+    "unreachable": "Dizinleyiciye ulaşılamıyor. Bağlantınızı kontrol edin veya durum sayfasından başka bir dizinleyici seçin.",
+    "timeout": "Dizinleyicinin yanıt vermesi çok uzun sürdü.",
+    "rate_limited": "Dizinleyiciye çok fazla istek gönderildi: biraz bekleyip tekrar deneyin.",
+    "bad_answer": "Dizinleyici bu gezginin okuyamadığı bir yanıt verdi.",
+    "updating": "Dizinleyici isimleri güncelliyor: birazdan tekrar deneyin.",
+    "wrong_value": "Dizinleyici bu isteği reddetti.",
+    "indexer": "Dizinleyicinin yanıtı: {message}",
+    "page": "Bu sayfa gösterilemedi."
+  },
+  "notfound": {
+    "title": "Bulunamadı",
+    "text": "Burada böyle bir sayfa yok.",
+    "home": "Gezgine geri dön"
+  }
+}

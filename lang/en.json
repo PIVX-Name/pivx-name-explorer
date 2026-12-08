@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name Explorer"
+  },
+  "header": {
+    "explorer": "Explorer"
+  },
+  "nav": {
+    "explorer": "Explorer",
+    "status": "Status",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "tagline": "An open-source explorer of the PIVX Name registry",
+    "register": "Register a name",
+    "docs": "Docs",
+    "source": "Source code",
+    "language": "Language"
+  },
+  "search": {
+    "placeholder": "Name, owner key, address, block or transaction",
+    "button": "Search",
+    "title": "Search",
+    "nothing": "Nothing found for “{text}”.",
+    "block_detail": "Block {block} · {count} change(s) of names",
+    "tx_detail": "A change of {name}",
+    "owner_detail": "Owner key: the names it holds and held",
+    "address_detail": "Address: names point or pointed at it",
+    "address_unused": "Address: no name has pointed at it"
+  },
+  "home": {
+    "title": "PIVX Name Explorer",
+    "subtitle": "Every name of the PIVX Name registry, its owner, its address and each change, block by block, with every name's proof checked against the chain.",
+    "search_hint": "Try a name like satoshi.pivx, a block height, a block hash, a transaction, an owner key or a ps1… address.",
+    "stat_names": "Names",
+    "stat_block": "Synced to block",
+    "stat_checkpoint": "Last checkpoint",
+    "stat_status": "Indexer",
+    "at_block": "at block {block}",
+    "latest": "Latest changes",
+    "live": "Live",
+    "filter": "Show operations",
+    "filter_all": "All"
+  },
+  "op": {
+    "REG": "Registered",
+    "UPD": "Address changed",
+    "CHG": "Owner changed",
+    "LST": "Listed for sale",
+    "ULT": "Removed from sale",
+    "BUY": "Bought"
+  },
+  "col": {
+    "block": "Block",
+    "block_hash": "Block hash",
+    "operation": "Operation",
+    "name": "Name",
+    "owner": "Owner",
+    "destination": "Destination",
+    "time": "Time"
+  },
+  "kind": {
+    "name": "Name",
+    "owner": "Owner key",
+    "address": "Address",
+    "block": "Block",
+    "tx": "Transaction"
+  },
+  "activity": {
+    "empty": "No changes yet.",
+    "hash_pending": "The indexer has not filled in this block's hash yet",
+    "open_tx": "Open the transaction"
+  },
+  "name": {
+    "invalid": "This is not a valid name: one label of letters, digits and hyphens, a dot, and one of the zones .pivx, .private, .secure or .safe.",
+    "registered": "Registered",
+    "not_registered": "Not registered",
+    "for_sale": "For sale · {price} {ticker}",
+    "on_sale": "For sale",
+    "free": "{name} is not registered. It can be yours.",
+    "register": "Register it on pivx.name",
+    "now": "Now",
+    "price": "Price",
+    "created": "Registered in block",
+    "updated": "Last changed in block",
+    "last_tx": "Last transaction",
+    "nonce": "Nonce",
+    "history": "History",
+    "no_history": "No changes recorded for this name."
+  },
+  "verify": {
+    "checking": "Checking the proof…",
+    "checking_text": "Folding the name's Merkle proof and asking {chain} whether its root is anchored.",
+    "verified": "Verified on-chain",
+    "verified_text": "The name's Merkle proof folds to the root the indexer gave, and the anchor contract on {chain} accepts that root. Checked in your browser: no need to trust this site or the indexer.",
+    "mismatch": "The proof does not match",
+    "mismatch_text": "The Merkle proof the indexer gave does not fold to the root it named. Do not rely on this answer; try another indexer on the status page.",
+    "unanchored": "The root is not anchored",
+    "unanchored_text": "The anchor contract on {chain} does not accept the root of this proof. The indexer may be ahead of the endpoints for a moment, or not follow the chain: check again, or try another indexer.",
+    "unchecked": "Could not check",
+    "unchecked_text": "Too few {chain} endpoints answered to check the root. The proof itself folds; check again in a moment.",
+    "again": "Check again",
+    "root": "Root",
+    "checkpoint": "Checkpoint",
+    "checkpoint_value": "#{idx} at block {block}",
+    "evm_block": "Read at EVM block",
+    "contract": "Anchor contract"
+  },
+  "owner": {
+    "subtitle": "An owner key holds names the way a wallet holds coins: whoever has its secret key can change them.",
+    "invalid": "This is not a valid owner key: 64 hexadecimal digits.",
+    "names": "Names held now",
+    "no_names": "This key holds no name now.",
+    "activity": "Changes",
+    "activity_note": "Every change of a name while this key held it, and the change that took a name from it."
+  },
+  "address": {
+    "subtitle": "A PIVX shielded address that names point at: payments to those names go here.",
+    "invalid": "This is not a valid PIVX shielded address.",
+    "names": "Names pointing here now",
+    "no_names": "No name points at this address now.",
+    "activity_note": "Every change of a name while it pointed here, and the change that pointed a name away from it."
+  },
+  "block": {
+    "invalid": "This is neither a block height nor a block hash.",
+    "changes": "Changes of names in this block",
+    "empty": "No name changed in this block.",
+    "empty_hash": "No name changed in a block with this hash, or the indexer has not filled the hash in yet: try the block's height.",
+    "hash": "Hash",
+    "height": "Height"
+  },
+  "tx": {
+    "invalid": "This is not a valid transaction id: 64 hexadecimal digits.",
+    "none": "This transaction changed no name. It may not be a PIVX Name command, or one the registry refused.",
+    "owner_before": "Owner before",
+    "owner_after": "Owner after",
+    "destination_before": "Destination before",
+    "destination_after": "Destination after",
+    "paid": "Price paid",
+    "summary": {
+      "REG": "{name} was registered.",
+      "UPD": "{name} was pointed at another address.",
+      "CHG": "{name} was given to another owner.",
+      "LST": "{name} was listed for sale.",
+      "ULT": "{name} was removed from sale.",
+      "BUY": "{name} was bought from its owner."
+    }
+  },
+  "status": {
+    "kind": "Status",
+    "title": "Network status",
+    "subtitle": "The indexer this explorer reads, and the chain it answers to.",
+    "indexer": "Indexer",
+    "custom": "Another indexer…",
+    "use": "Use",
+    "indexer_note": "The explorer only reads the indexer's public API. Any PIVX Name indexer will do: every proof is checked against the chain all the same.",
+    "bad_url": "Enter the indexer's address, such as https://indexer.example.org",
+    "switched": "Now reading {url}",
+    "indexer_state": "Indexer",
+    "synced": "In sync",
+    "synced_text": "The indexer's root is the one last anchored on-chain.",
+    "catching_up": "Catching up",
+    "catching_up_text": "The indexer has not reached the last anchored checkpoint yet. It serves the state of an earlier one meanwhile.",
+    "stopped": "Stopped",
+    "stopped_text": "The indexer waits for its operator after a rules change or a rollback. It serves the state it has.",
+    "last_block": "Synced to block",
+    "last_checkpoint": "Last checkpoint",
+    "indexer_root": "Indexer's root",
+    "anchored_root": "Anchored root (as the indexer reads it)",
+    "epoch": "Anchor epoch",
+    "names": "Names",
+    "zones": "Zones",
+    "registrar": "Registrar address",
+    "viewing_key": "Registrar viewing key",
+    "registrar_note": "Every command is a payment to the registrar's address. With its viewing key anyone can read them all and rebuild the registry independently.",
+    "chain": "On-chain",
+    "reading_chain": "Reading the anchor contract…",
+    "chain_root": "Root anchored now",
+    "compare": "The indexer",
+    "matches": "Serves this root",
+    "behind": "Serves an earlier anchored root",
+    "not_anchored": "Serves a root the contract does not accept",
+    "unknown": "Could not compare",
+    "chain_error": "Too few endpoints answered to read the anchor contract.",
+    "quorum_note": "Read in your browser from {total} public endpoints, {count} of which must agree.",
+    "checkpoints": "Latest checkpoints",
+    "cp_idx": "Checkpoint",
+    "cp_root": "Root",
+    "no_checkpoints": "No checkpoint yet."
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copy_failed": "Could not copy",
+    "loading": "Loading…",
+    "load_more": "Load more",
+    "retry": "Try again",
+    "view_on": "View on {site}"
+  },
+  "error": {
+    "unreachable": "The indexer cannot be reached. Check your connection, or pick another indexer on the status page.",
+    "timeout": "The indexer took too long to answer.",
+    "rate_limited": "Too many requests to the indexer: wait a moment and try again.",
+    "bad_answer": "The indexer gave an answer this explorer cannot read.",
+    "updating": "The indexer is updating the names: try again in a moment.",
+    "wrong_value": "The indexer refused this request.",
+    "indexer": "The indexer answered: {message}",
+    "page": "This page could not be shown."
+  },
+  "notfound": {
+    "title": "Not found",
+    "text": "There is no such page here.",
+    "home": "Back to the explorer"
+  }
+}

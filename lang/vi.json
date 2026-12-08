@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "Trình khám phá PIVX Name"
+  },
+  "header": {
+    "explorer": "Khám phá"
+  },
+  "nav": {
+    "explorer": "Khám phá",
+    "status": "Trạng thái",
+    "skip": "Chuyển đến nội dung"
+  },
+  "footer": {
+    "tagline": "Trình khám phá mã nguồn mở cho sổ đăng ký PIVX Name",
+    "register": "Đăng ký tên",
+    "docs": "Tài liệu",
+    "source": "Mã nguồn",
+    "language": "Ngôn ngữ"
+  },
+  "search": {
+    "placeholder": "Tên, khóa chủ sở hữu, địa chỉ, khối hoặc giao dịch",
+    "button": "Tìm",
+    "title": "Tìm kiếm",
+    "nothing": "Không tìm thấy gì cho “{text}”.",
+    "block_detail": "Khối {block} · {count} thay đổi tên",
+    "tx_detail": "Một thay đổi của {name}",
+    "owner_detail": "Khóa chủ sở hữu: các tên nó đang giữ và đã từng giữ",
+    "address_detail": "Địa chỉ: có tên đang hoặc đã từng trỏ đến",
+    "address_unused": "Địa chỉ: chưa có tên nào trỏ đến"
+  },
+  "home": {
+    "title": "Trình khám phá PIVX Name",
+    "subtitle": "Mọi tên trong sổ đăng ký PIVX Name, chủ sở hữu, địa chỉ và từng thay đổi của nó, theo từng khối, với bằng chứng của mỗi tên được kiểm tra trên chuỗi.",
+    "search_hint": "Hãy thử một tên như satoshi.pivx, chiều cao khối, hash khối, giao dịch, khóa chủ sở hữu hoặc địa chỉ ps1….",
+    "stat_names": "Tên",
+    "stat_block": "Đã đồng bộ đến khối",
+    "stat_checkpoint": "Điểm kiểm tra gần nhất",
+    "stat_status": "Bộ lập chỉ mục",
+    "at_block": "tại khối {block}",
+    "latest": "Thay đổi mới nhất",
+    "live": "Trực tiếp",
+    "filter": "Hiển thị thao tác",
+    "filter_all": "Tất cả"
+  },
+  "op": {
+    "REG": "Đã đăng ký",
+    "UPD": "Đã đổi địa chỉ",
+    "CHG": "Đã đổi chủ sở hữu",
+    "LST": "Đã rao bán",
+    "ULT": "Đã hủy rao bán",
+    "BUY": "Đã mua"
+  },
+  "col": {
+    "block": "Khối",
+    "block_hash": "Hash khối",
+    "operation": "Thao tác",
+    "name": "Tên",
+    "owner": "Chủ sở hữu",
+    "destination": "Đích đến",
+    "time": "Thời gian"
+  },
+  "kind": {
+    "name": "Tên",
+    "owner": "Khóa chủ sở hữu",
+    "address": "Địa chỉ",
+    "block": "Khối",
+    "tx": "Giao dịch"
+  },
+  "activity": {
+    "empty": "Chưa có thay đổi nào.",
+    "hash_pending": "Bộ lập chỉ mục chưa điền hash của khối này",
+    "open_tx": "Mở giao dịch"
+  },
+  "name": {
+    "invalid": "Đây không phải là tên hợp lệ: một nhãn gồm chữ cái, chữ số và dấu gạch ngang, một dấu chấm và một trong các vùng .pivx, .private, .secure hoặc .safe.",
+    "registered": "Đã đăng ký",
+    "not_registered": "Chưa đăng ký",
+    "for_sale": "Đang bán · {price} {ticker}",
+    "on_sale": "Đang bán",
+    "free": "{name} chưa được đăng ký. Nó có thể là của bạn.",
+    "register": "Đăng ký trên pivx.name",
+    "now": "Hiện tại",
+    "price": "Giá",
+    "created": "Đăng ký tại khối",
+    "updated": "Thay đổi gần nhất tại khối",
+    "last_tx": "Giao dịch gần nhất",
+    "nonce": "Nonce",
+    "history": "Lịch sử",
+    "no_history": "Không có thay đổi nào được ghi lại cho tên này."
+  },
+  "verify": {
+    "checking": "Đang kiểm tra bằng chứng…",
+    "checking_text": "Đang gộp bằng chứng Merkle của tên và hỏi {chain} xem gốc của nó đã được neo chưa.",
+    "verified": "Đã xác minh trên chuỗi",
+    "verified_text": "Bằng chứng Merkle của tên gộp ra đúng gốc mà bộ lập chỉ mục đưa ra, và hợp đồng neo trên {chain} chấp nhận gốc đó. Được kiểm tra trong trình duyệt của bạn: không cần tin trang này hay bộ lập chỉ mục.",
+    "mismatch": "Bằng chứng không khớp",
+    "mismatch_text": "Bằng chứng Merkle mà bộ lập chỉ mục đưa ra không gộp ra gốc mà nó nêu. Đừng dựa vào câu trả lời này; hãy thử bộ lập chỉ mục khác trên trang trạng thái.",
+    "unanchored": "Gốc chưa được neo",
+    "unanchored_text": "Hợp đồng neo trên {chain} không chấp nhận gốc của bằng chứng này. Bộ lập chỉ mục có thể đang đi trước các điểm cuối trong giây lát, hoặc không theo chuỗi: hãy kiểm tra lại hoặc thử bộ lập chỉ mục khác.",
+    "unchecked": "Không thể kiểm tra",
+    "unchecked_text": "Quá ít điểm cuối {chain} trả lời để kiểm tra gốc. Bản thân bằng chứng vẫn khớp; hãy kiểm tra lại sau giây lát.",
+    "again": "Kiểm tra lại",
+    "root": "Gốc",
+    "checkpoint": "Điểm kiểm tra",
+    "checkpoint_value": "#{idx} tại khối {block}",
+    "evm_block": "Đọc tại khối EVM",
+    "contract": "Hợp đồng neo"
+  },
+  "owner": {
+    "subtitle": "Khóa chủ sở hữu giữ tên giống như ví giữ coin: ai có khóa bí mật của nó thì có thể thay đổi chúng.",
+    "invalid": "Đây không phải là khóa chủ sở hữu hợp lệ: 64 chữ số thập lục phân.",
+    "names": "Các tên đang giữ",
+    "no_names": "Khóa này hiện không giữ tên nào.",
+    "activity": "Thay đổi",
+    "activity_note": "Mọi thay đổi của một tên khi khóa này đang giữ nó, và thay đổi đã lấy tên đó khỏi khóa."
+  },
+  "address": {
+    "subtitle": "Một địa chỉ PIVX được bảo vệ mà các tên trỏ đến: thanh toán gửi đến các tên đó sẽ về đây.",
+    "invalid": "Đây không phải là địa chỉ PIVX được bảo vệ hợp lệ.",
+    "names": "Các tên đang trỏ đến đây",
+    "no_names": "Hiện không có tên nào trỏ đến địa chỉ này.",
+    "activity_note": "Mọi thay đổi của một tên khi nó đang trỏ đến đây, và thay đổi đã chuyển tên đó sang nơi khác."
+  },
+  "block": {
+    "invalid": "Đây không phải là chiều cao khối hay hash khối.",
+    "changes": "Các thay đổi tên trong khối này",
+    "empty": "Không có tên nào thay đổi trong khối này.",
+    "empty_hash": "Không có tên nào thay đổi trong khối có hash này, hoặc bộ lập chỉ mục chưa điền hash: hãy thử chiều cao của khối.",
+    "hash": "Hash",
+    "height": "Chiều cao"
+  },
+  "tx": {
+    "invalid": "Đây không phải là mã giao dịch hợp lệ: 64 chữ số thập lục phân.",
+    "none": "Giao dịch này không thay đổi tên nào. Có thể nó không phải là lệnh PIVX Name, hoặc là lệnh mà sổ đăng ký đã từ chối.",
+    "owner_before": "Chủ sở hữu trước",
+    "owner_after": "Chủ sở hữu sau",
+    "destination_before": "Đích đến trước",
+    "destination_after": "Đích đến sau",
+    "paid": "Giá đã trả",
+    "summary": {
+      "REG": "{name} đã được đăng ký.",
+      "UPD": "{name} đã được trỏ đến địa chỉ khác.",
+      "CHG": "{name} đã được chuyển cho chủ sở hữu khác.",
+      "LST": "{name} đã được rao bán.",
+      "ULT": "{name} đã được hủy rao bán.",
+      "BUY": "{name} đã được mua từ chủ sở hữu."
+    }
+  },
+  "status": {
+    "kind": "Trạng thái",
+    "title": "Trạng thái mạng",
+    "subtitle": "Bộ lập chỉ mục mà trình khám phá này đọc, và chuỗi mà nó tuân theo.",
+    "indexer": "Bộ lập chỉ mục",
+    "custom": "Bộ lập chỉ mục khác…",
+    "use": "Sử dụng",
+    "indexer_note": "Trình khám phá chỉ đọc API công khai của bộ lập chỉ mục. Bất kỳ bộ lập chỉ mục PIVX Name nào cũng được: mọi bằng chứng vẫn được kiểm tra trên chuỗi.",
+    "bad_url": "Nhập địa chỉ của bộ lập chỉ mục, ví dụ https://indexer.example.org",
+    "switched": "Đang đọc {url}",
+    "indexer_state": "Bộ lập chỉ mục",
+    "synced": "Đã đồng bộ",
+    "synced_text": "Gốc của bộ lập chỉ mục là gốc được neo gần nhất trên chuỗi.",
+    "catching_up": "Đang bắt kịp",
+    "catching_up_text": "Bộ lập chỉ mục chưa đến điểm kiểm tra được neo gần nhất. Trong lúc đó, nó cung cấp trạng thái của một điểm trước.",
+    "stopped": "Đã dừng",
+    "stopped_text": "Bộ lập chỉ mục đang chờ người vận hành sau một thay đổi quy tắc hoặc khôi phục. Nó cung cấp trạng thái hiện có.",
+    "last_block": "Đã đồng bộ đến khối",
+    "last_checkpoint": "Điểm kiểm tra gần nhất",
+    "indexer_root": "Gốc của bộ lập chỉ mục",
+    "anchored_root": "Gốc đã neo (theo cách bộ lập chỉ mục đọc)",
+    "epoch": "Kỷ nguyên neo",
+    "names": "Tên",
+    "zones": "Vùng",
+    "registrar": "Địa chỉ của nhà đăng ký",
+    "viewing_key": "Khóa xem của nhà đăng ký",
+    "registrar_note": "Mỗi lệnh là một khoản thanh toán đến địa chỉ của nhà đăng ký. Với khóa xem của nó, ai cũng có thể đọc tất cả và tự xây dựng lại sổ đăng ký.",
+    "chain": "Trên chuỗi",
+    "reading_chain": "Đang đọc hợp đồng neo…",
+    "chain_root": "Gốc đang được neo",
+    "compare": "Bộ lập chỉ mục",
+    "matches": "Cung cấp gốc này",
+    "behind": "Cung cấp một gốc đã neo trước đó",
+    "not_anchored": "Cung cấp một gốc mà hợp đồng không chấp nhận",
+    "unknown": "Không thể so sánh",
+    "chain_error": "Quá ít điểm cuối trả lời để đọc hợp đồng neo.",
+    "quorum_note": "Được đọc trong trình duyệt của bạn từ {total} điểm cuối công khai, {count} trong số đó phải trùng khớp.",
+    "checkpoints": "Các điểm kiểm tra mới nhất",
+    "cp_idx": "Điểm kiểm tra",
+    "cp_root": "Gốc",
+    "no_checkpoints": "Chưa có điểm kiểm tra nào."
+  },
+  "common": {
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copy_failed": "Không thể sao chép",
+    "loading": "Đang tải…",
+    "load_more": "Tải thêm",
+    "retry": "Thử lại",
+    "view_on": "Xem trên {site}"
+  },
+  "error": {
+    "unreachable": "Không thể kết nối đến bộ lập chỉ mục. Hãy kiểm tra kết nối hoặc chọn bộ lập chỉ mục khác trên trang trạng thái.",
+    "timeout": "Bộ lập chỉ mục trả lời quá lâu.",
+    "rate_limited": "Quá nhiều yêu cầu đến bộ lập chỉ mục: hãy đợi một chút rồi thử lại.",
+    "bad_answer": "Bộ lập chỉ mục đưa ra câu trả lời mà trình khám phá này không đọc được.",
+    "updating": "Bộ lập chỉ mục đang cập nhật các tên: hãy thử lại sau giây lát.",
+    "wrong_value": "Bộ lập chỉ mục đã từ chối yêu cầu này.",
+    "indexer": "Bộ lập chỉ mục trả lời: {message}",
+    "page": "Không thể hiển thị trang này."
+  },
+  "notfound": {
+    "title": "Không tìm thấy",
+    "text": "Không có trang như vậy ở đây.",
+    "home": "Quay lại trình khám phá"
+  }
+}

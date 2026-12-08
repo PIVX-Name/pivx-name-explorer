@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name Explorer"
+  },
+  "header": {
+    "explorer": "Explorer"
+  },
+  "nav": {
+    "explorer": "Explorer",
+    "status": "Status",
+    "skip": "Zum Inhalt springen"
+  },
+  "footer": {
+    "tagline": "Ein Open-Source-Explorer des PIVX Name Registers",
+    "register": "Namen registrieren",
+    "docs": "Dokumentation",
+    "source": "Quellcode",
+    "language": "Sprache"
+  },
+  "search": {
+    "placeholder": "Name, Besitzerschlüssel, Adresse, Block oder Transaktion",
+    "button": "Suchen",
+    "title": "Suche",
+    "nothing": "Nichts gefunden für „{text}“.",
+    "block_detail": "Block {block} · {count} Namensänderung(en)",
+    "tx_detail": "Eine Änderung von {name}",
+    "owner_detail": "Besitzerschlüssel: die Namen, die er hält und hielt",
+    "address_detail": "Adresse: Namen zeigen oder zeigten auf sie",
+    "address_unused": "Adresse: kein Name hat auf sie gezeigt"
+  },
+  "home": {
+    "title": "PIVX Name Explorer",
+    "subtitle": "Jeder Name des PIVX Name Registers, sein Besitzer, seine Adresse und jede Änderung, Block für Block, wobei der Beweis jedes Namens gegen die Blockchain geprüft wird.",
+    "search_hint": "Probieren Sie einen Namen wie satoshi.pivx, eine Blockhöhe, einen Block-Hash, eine Transaktion, einen Besitzerschlüssel oder eine ps1…-Adresse.",
+    "stat_names": "Namen",
+    "stat_block": "Synchronisiert bis Block",
+    "stat_checkpoint": "Letzter Checkpoint",
+    "stat_status": "Indexer",
+    "at_block": "bei Block {block}",
+    "latest": "Neueste Änderungen",
+    "live": "Live",
+    "filter": "Operationen anzeigen",
+    "filter_all": "Alle"
+  },
+  "op": {
+    "REG": "Registriert",
+    "UPD": "Adresse geändert",
+    "CHG": "Besitzer geändert",
+    "LST": "Zum Verkauf angeboten",
+    "ULT": "Vom Markt genommen",
+    "BUY": "Gekauft"
+  },
+  "col": {
+    "block": "Block",
+    "block_hash": "Block-Hash",
+    "operation": "Operation",
+    "name": "Name",
+    "owner": "Besitzer",
+    "destination": "Ziel",
+    "time": "Zeit"
+  },
+  "kind": {
+    "name": "Name",
+    "owner": "Besitzerschlüssel",
+    "address": "Adresse",
+    "block": "Block",
+    "tx": "Transaktion"
+  },
+  "activity": {
+    "empty": "Noch keine Änderungen.",
+    "hash_pending": "Der Indexer hat den Hash dieses Blocks noch nicht eingetragen",
+    "open_tx": "Transaktion öffnen"
+  },
+  "name": {
+    "invalid": "Das ist kein gültiger Name: ein Label aus Buchstaben, Ziffern und Bindestrichen, ein Punkt und eine der Zonen .pivx, .private, .secure oder .safe.",
+    "registered": "Registriert",
+    "not_registered": "Nicht registriert",
+    "for_sale": "Zu verkaufen · {price} {ticker}",
+    "on_sale": "Zu verkaufen",
+    "free": "{name} ist nicht registriert. Er kann Ihnen gehören.",
+    "register": "Auf pivx.name registrieren",
+    "now": "Aktuell",
+    "price": "Preis",
+    "created": "Registriert in Block",
+    "updated": "Zuletzt geändert in Block",
+    "last_tx": "Letzte Transaktion",
+    "nonce": "Nonce",
+    "history": "Verlauf",
+    "no_history": "Für diesen Namen sind keine Änderungen verzeichnet."
+  },
+  "verify": {
+    "checking": "Beweis wird geprüft…",
+    "checking_text": "Der Merkle-Beweis des Namens wird gefaltet und {chain} wird gefragt, ob seine Wurzel verankert ist.",
+    "verified": "On-Chain verifiziert",
+    "verified_text": "Der Merkle-Beweis des Namens ergibt die Wurzel, die der Indexer angegeben hat, und der Anker-Contract auf {chain} akzeptiert diese Wurzel. In Ihrem Browser geprüft: Sie müssen weder dieser Seite noch dem Indexer vertrauen.",
+    "mismatch": "Der Beweis passt nicht",
+    "mismatch_text": "Der Merkle-Beweis des Indexers ergibt nicht die Wurzel, die er genannt hat. Verlassen Sie sich nicht auf diese Antwort; probieren Sie auf der Statusseite einen anderen Indexer.",
+    "unanchored": "Die Wurzel ist nicht verankert",
+    "unanchored_text": "Der Anker-Contract auf {chain} akzeptiert die Wurzel dieses Beweises nicht. Der Indexer ist den Endpunkten vielleicht kurz voraus oder folgt der Blockchain nicht: prüfen Sie erneut oder probieren Sie einen anderen Indexer.",
+    "unchecked": "Prüfung nicht möglich",
+    "unchecked_text": "Zu wenige {chain}-Endpunkte haben geantwortet, um die Wurzel zu prüfen. Der Beweis selbst ist stimmig; prüfen Sie gleich noch einmal.",
+    "again": "Erneut prüfen",
+    "root": "Wurzel",
+    "checkpoint": "Checkpoint",
+    "checkpoint_value": "#{idx} bei Block {block}",
+    "evm_block": "Gelesen bei EVM-Block",
+    "contract": "Anker-Contract"
+  },
+  "owner": {
+    "subtitle": "Ein Besitzerschlüssel hält Namen so, wie eine Wallet Coins hält: Wer seinen geheimen Schlüssel hat, kann sie ändern.",
+    "invalid": "Das ist kein gültiger Besitzerschlüssel: 64 Hexadezimalziffern.",
+    "names": "Aktuell gehaltene Namen",
+    "no_names": "Dieser Schlüssel hält derzeit keinen Namen.",
+    "activity": "Änderungen",
+    "activity_note": "Jede Änderung eines Namens, solange dieser Schlüssel ihn hielt, und die Änderung, die ihm einen Namen nahm."
+  },
+  "address": {
+    "subtitle": "Eine geschützte PIVX-Adresse, auf die Namen zeigen: Zahlungen an diese Namen gehen hierhin.",
+    "invalid": "Das ist keine gültige geschützte PIVX-Adresse.",
+    "names": "Namen, die jetzt hierhin zeigen",
+    "no_names": "Derzeit zeigt kein Name auf diese Adresse.",
+    "activity_note": "Jede Änderung eines Namens, solange er hierhin zeigte, und die Änderung, die einen Namen von hier wegleitete."
+  },
+  "block": {
+    "invalid": "Das ist weder eine Blockhöhe noch ein Block-Hash.",
+    "changes": "Namensänderungen in diesem Block",
+    "empty": "In diesem Block hat sich kein Name geändert.",
+    "empty_hash": "In einem Block mit diesem Hash hat sich kein Name geändert, oder der Indexer hat den Hash noch nicht eingetragen: versuchen Sie es mit der Höhe des Blocks.",
+    "hash": "Hash",
+    "height": "Höhe"
+  },
+  "tx": {
+    "invalid": "Das ist keine gültige Transaktions-ID: 64 Hexadezimalziffern.",
+    "none": "Diese Transaktion hat keinen Namen geändert. Vielleicht ist sie kein PIVX Name Befehl oder einer, den das Register abgelehnt hat.",
+    "owner_before": "Besitzer vorher",
+    "owner_after": "Besitzer nachher",
+    "destination_before": "Ziel vorher",
+    "destination_after": "Ziel nachher",
+    "paid": "Bezahlter Preis",
+    "summary": {
+      "REG": "{name} wurde registriert.",
+      "UPD": "{name} zeigt jetzt auf eine andere Adresse.",
+      "CHG": "{name} wurde einem anderen Besitzer übertragen.",
+      "LST": "{name} wurde zum Verkauf angeboten.",
+      "ULT": "{name} wurde vom Markt genommen.",
+      "BUY": "{name} wurde seinem Besitzer abgekauft."
+    }
+  },
+  "status": {
+    "kind": "Status",
+    "title": "Netzwerkstatus",
+    "subtitle": "Der Indexer, den dieser Explorer liest, und die Blockchain, der er folgt.",
+    "indexer": "Indexer",
+    "custom": "Anderer Indexer…",
+    "use": "Verwenden",
+    "indexer_note": "Der Explorer liest nur die öffentliche API des Indexers. Jeder PIVX Name Indexer funktioniert: Jeder Beweis wird trotzdem gegen die Blockchain geprüft.",
+    "bad_url": "Geben Sie die Adresse des Indexers ein, z. B. https://indexer.example.org",
+    "switched": "Es wird jetzt {url} gelesen",
+    "indexer_state": "Indexer",
+    "synced": "Synchron",
+    "synced_text": "Die Wurzel des Indexers ist die zuletzt on-chain verankerte.",
+    "catching_up": "Holt auf",
+    "catching_up_text": "Der Indexer hat den letzten verankerten Checkpoint noch nicht erreicht. Bis dahin liefert er den Stand eines früheren.",
+    "stopped": "Angehalten",
+    "stopped_text": "Der Indexer wartet nach einer Regeländerung oder einem Rollback auf seinen Betreiber. Er liefert den Stand, den er hat.",
+    "last_block": "Synchronisiert bis Block",
+    "last_checkpoint": "Letzter Checkpoint",
+    "indexer_root": "Wurzel des Indexers",
+    "anchored_root": "Verankerte Wurzel (wie der Indexer sie liest)",
+    "epoch": "Anker-Epoche",
+    "names": "Namen",
+    "zones": "Zonen",
+    "registrar": "Adresse des Registrars",
+    "viewing_key": "Viewing Key des Registrars",
+    "registrar_note": "Jeder Befehl ist eine Zahlung an die Adresse des Registrars. Mit seinem Viewing Key kann jeder alle Befehle lesen und das Register unabhängig nachbauen.",
+    "chain": "On-Chain",
+    "reading_chain": "Anker-Contract wird gelesen…",
+    "chain_root": "Aktuell verankerte Wurzel",
+    "compare": "Der Indexer",
+    "matches": "Liefert diese Wurzel",
+    "behind": "Liefert eine frühere verankerte Wurzel",
+    "not_anchored": "Liefert eine Wurzel, die der Contract nicht akzeptiert",
+    "unknown": "Vergleich nicht möglich",
+    "chain_error": "Zu wenige Endpunkte haben geantwortet, um den Anker-Contract zu lesen.",
+    "quorum_note": "In Ihrem Browser von {total} öffentlichen Endpunkten gelesen, von denen {count} übereinstimmen müssen.",
+    "checkpoints": "Neueste Checkpoints",
+    "cp_idx": "Checkpoint",
+    "cp_root": "Wurzel",
+    "no_checkpoints": "Noch kein Checkpoint."
+  },
+  "common": {
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copy_failed": "Kopieren fehlgeschlagen",
+    "loading": "Wird geladen…",
+    "load_more": "Mehr laden",
+    "retry": "Erneut versuchen",
+    "view_on": "Auf {site} ansehen"
+  },
+  "error": {
+    "unreachable": "Der Indexer ist nicht erreichbar. Prüfen Sie Ihre Verbindung oder wählen Sie auf der Statusseite einen anderen Indexer.",
+    "timeout": "Der Indexer hat zu lange für die Antwort gebraucht.",
+    "rate_limited": "Zu viele Anfragen an den Indexer: warten Sie einen Moment und versuchen Sie es erneut.",
+    "bad_answer": "Der Indexer hat eine Antwort gegeben, die dieser Explorer nicht lesen kann.",
+    "updating": "Der Indexer aktualisiert gerade die Namen: versuchen Sie es gleich noch einmal.",
+    "wrong_value": "Der Indexer hat diese Anfrage abgelehnt.",
+    "indexer": "Der Indexer antwortete: {message}",
+    "page": "Diese Seite konnte nicht angezeigt werden."
+  },
+  "notfound": {
+    "title": "Nicht gefunden",
+    "text": "Diese Seite gibt es hier nicht.",
+    "home": "Zurück zum Explorer"
+  }
+}

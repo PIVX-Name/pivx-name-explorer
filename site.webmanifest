@@ -1,0 +1,14 @@
+{
+  "name": "PIVX Name Explorer",
+  "short_name": "PIVX Explorer",
+  "description": "Every name, owner key, destination address and change of the PIVX Name registry.",
+  "icons": [
+    { "src": "/images/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0614",
+  "theme_color": "#a855f7"
+}

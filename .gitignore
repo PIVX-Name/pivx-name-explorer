@@ -1,0 +1,10 @@
+# Installed by npm ci, only needed to rebuild css/tailwind.css
+node_modules/
+
+# Editor settings
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

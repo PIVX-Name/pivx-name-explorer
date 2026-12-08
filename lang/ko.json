@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name 익스플로러"
+  },
+  "header": {
+    "explorer": "익스플로러"
+  },
+  "nav": {
+    "explorer": "익스플로러",
+    "status": "상태",
+    "skip": "본문으로 건너뛰기"
+  },
+  "footer": {
+    "tagline": "PIVX Name 레지스트리의 오픈 소스 익스플로러",
+    "register": "이름 등록하기",
+    "docs": "문서",
+    "source": "소스 코드",
+    "language": "언어"
+  },
+  "search": {
+    "placeholder": "이름, 소유자 키, 주소, 블록 또는 트랜잭션",
+    "button": "검색",
+    "title": "검색",
+    "nothing": "“{text}”에 대한 결과가 없습니다.",
+    "block_detail": "블록 {block} · 이름 변경 {count}건",
+    "tx_detail": "{name}의 변경",
+    "owner_detail": "소유자 키: 현재 및 과거에 보유한 이름",
+    "address_detail": "주소: 이름이 현재 또는 과거에 가리킨 주소",
+    "address_unused": "주소: 이 주소를 가리킨 이름이 없습니다"
+  },
+  "home": {
+    "title": "PIVX Name 익스플로러",
+    "subtitle": "PIVX Name 레지스트리의 모든 이름과 소유자, 주소, 그리고 모든 변경 내역을 블록 단위로 보여 주며, 각 이름의 증명을 체인에서 확인합니다.",
+    "search_hint": "satoshi.pivx 같은 이름, 블록 높이, 블록 해시, 트랜잭션, 소유자 키 또는 ps1… 주소를 입력해 보세요.",
+    "stat_names": "이름",
+    "stat_block": "동기화된 블록",
+    "stat_checkpoint": "마지막 체크포인트",
+    "stat_status": "인덱서",
+    "at_block": "블록 {block}",
+    "latest": "최근 변경",
+    "live": "실시간",
+    "filter": "작업 표시",
+    "filter_all": "전체"
+  },
+  "op": {
+    "REG": "등록됨",
+    "UPD": "주소 변경됨",
+    "CHG": "소유자 변경됨",
+    "LST": "판매 등록됨",
+    "ULT": "판매 취소됨",
+    "BUY": "구매됨"
+  },
+  "col": {
+    "block": "블록",
+    "block_hash": "블록 해시",
+    "operation": "작업",
+    "name": "이름",
+    "owner": "소유자",
+    "destination": "목적지",
+    "time": "시간"
+  },
+  "kind": {
+    "name": "이름",
+    "owner": "소유자 키",
+    "address": "주소",
+    "block": "블록",
+    "tx": "트랜잭션"
+  },
+  "activity": {
+    "empty": "아직 변경 내역이 없습니다.",
+    "hash_pending": "인덱서가 아직 이 블록의 해시를 채우지 않았습니다",
+    "open_tx": "트랜잭션 열기"
+  },
+  "name": {
+    "invalid": "올바른 이름이 아닙니다: 문자, 숫자, 하이픈으로 된 하나의 레이블, 점 하나, 그리고 .pivx, .private, .secure, .safe 중 하나의 존이어야 합니다.",
+    "registered": "등록됨",
+    "not_registered": "등록되지 않음",
+    "for_sale": "판매 중 · {price} {ticker}",
+    "on_sale": "판매 중",
+    "free": "{name}은(는) 등록되지 않았습니다. 당신의 것이 될 수 있습니다.",
+    "register": "pivx.name에서 등록하기",
+    "now": "현재",
+    "price": "가격",
+    "created": "등록 블록",
+    "updated": "마지막 변경 블록",
+    "last_tx": "마지막 트랜잭션",
+    "nonce": "Nonce",
+    "history": "기록",
+    "no_history": "이 이름에 기록된 변경 내역이 없습니다."
+  },
+  "verify": {
+    "checking": "증명 확인 중…",
+    "checking_text": "이름의 머클 증명을 접고, 그 루트가 앵커링되었는지 {chain}에 묻는 중입니다.",
+    "verified": "온체인에서 검증됨",
+    "verified_text": "이름의 머클 증명이 인덱서가 제시한 루트로 접히고, {chain}의 앵커 컨트랙트가 그 루트를 인정합니다. 브라우저에서 직접 확인했으므로 이 사이트나 인덱서를 신뢰할 필요가 없습니다.",
+    "mismatch": "증명이 일치하지 않습니다",
+    "mismatch_text": "인덱서가 제시한 머클 증명이 인덱서가 밝힌 루트로 접히지 않습니다. 이 응답을 신뢰하지 말고 상태 페이지에서 다른 인덱서를 사용해 보세요.",
+    "unanchored": "루트가 앵커링되지 않았습니다",
+    "unanchored_text": "{chain}의 앵커 컨트랙트가 이 증명의 루트를 인정하지 않습니다. 인덱서가 잠시 엔드포인트보다 앞서 있거나 체인을 따르지 않을 수 있습니다. 다시 확인하거나 다른 인덱서를 사용해 보세요.",
+    "unchecked": "확인할 수 없음",
+    "unchecked_text": "루트를 확인할 만큼 충분한 {chain} 엔드포인트가 응답하지 않았습니다. 증명 자체는 일치합니다. 잠시 후 다시 확인하세요.",
+    "again": "다시 확인",
+    "root": "루트",
+    "checkpoint": "체크포인트",
+    "checkpoint_value": "블록 {block}의 #{idx}",
+    "evm_block": "읽은 EVM 블록",
+    "contract": "앵커 컨트랙트"
+  },
+  "owner": {
+    "subtitle": "소유자 키는 지갑이 코인을 보관하듯 이름을 보유합니다. 그 비밀 키를 가진 사람이 이름을 변경할 수 있습니다.",
+    "invalid": "올바른 소유자 키가 아닙니다: 16진수 64자리여야 합니다.",
+    "names": "현재 보유한 이름",
+    "no_names": "이 키는 현재 이름을 보유하고 있지 않습니다.",
+    "activity": "변경 내역",
+    "activity_note": "이 키가 이름을 보유하는 동안의 모든 변경과, 이 키에서 이름을 가져간 변경입니다."
+  },
+  "address": {
+    "subtitle": "이름이 가리키는 PIVX 보호 주소입니다. 해당 이름으로 보낸 결제가 이곳으로 들어옵니다.",
+    "invalid": "올바른 PIVX 보호 주소가 아닙니다.",
+    "names": "현재 이 주소를 가리키는 이름",
+    "no_names": "현재 이 주소를 가리키는 이름이 없습니다.",
+    "activity_note": "이름이 이곳을 가리키는 동안의 모든 변경과, 이름이 다른 곳을 가리키게 한 변경입니다."
+  },
+  "block": {
+    "invalid": "블록 높이도 블록 해시도 아닙니다.",
+    "changes": "이 블록의 이름 변경",
+    "empty": "이 블록에서 변경된 이름이 없습니다.",
+    "empty_hash": "이 해시를 가진 블록에서 변경된 이름이 없거나, 인덱서가 아직 해시를 채우지 않았습니다. 블록 높이로 시도해 보세요.",
+    "hash": "해시",
+    "height": "높이"
+  },
+  "tx": {
+    "invalid": "올바른 트랜잭션 ID가 아닙니다: 16진수 64자리여야 합니다.",
+    "none": "이 트랜잭션은 이름을 변경하지 않았습니다. PIVX Name 명령이 아니거나 레지스트리가 거부한 명령일 수 있습니다.",
+    "owner_before": "이전 소유자",
+    "owner_after": "이후 소유자",
+    "destination_before": "이전 목적지",
+    "destination_after": "이후 목적지",
+    "paid": "지불 가격",
+    "summary": {
+      "REG": "{name}이(가) 등록되었습니다.",
+      "UPD": "{name}이(가) 다른 주소를 가리키도록 변경되었습니다.",
+      "CHG": "{name}이(가) 다른 소유자에게 넘겨졌습니다.",
+      "LST": "{name}이(가) 판매 등록되었습니다.",
+      "ULT": "{name}의 판매가 취소되었습니다.",
+      "BUY": "{name}이(가) 소유자로부터 구매되었습니다."
+    }
+  },
+  "status": {
+    "kind": "상태",
+    "title": "네트워크 상태",
+    "subtitle": "이 익스플로러가 읽는 인덱서와, 인덱서가 따르는 체인입니다.",
+    "indexer": "인덱서",
+    "custom": "다른 인덱서…",
+    "use": "사용",
+    "indexer_note": "익스플로러는 인덱서의 공개 API만 읽습니다. 어떤 PIVX Name 인덱서라도 괜찮습니다. 모든 증명은 어차피 체인에서 확인됩니다.",
+    "bad_url": "인덱서 주소를 입력하세요. 예: https://indexer.example.org",
+    "switched": "이제 {url}을(를) 읽습니다",
+    "indexer_state": "인덱서",
+    "synced": "동기화됨",
+    "synced_text": "인덱서의 루트가 온체인에 마지막으로 앵커링된 루트입니다.",
+    "catching_up": "따라잡는 중",
+    "catching_up_text": "인덱서가 아직 마지막으로 앵커링된 체크포인트에 도달하지 않았습니다. 그동안 이전 체크포인트의 상태를 제공합니다.",
+    "stopped": "중지됨",
+    "stopped_text": "규칙 변경이나 롤백 후 인덱서가 운영자를 기다리고 있습니다. 보유한 상태를 제공합니다.",
+    "last_block": "동기화된 블록",
+    "last_checkpoint": "마지막 체크포인트",
+    "indexer_root": "인덱서의 루트",
+    "anchored_root": "앵커링된 루트 (인덱서가 읽은 값)",
+    "epoch": "앵커 에포크",
+    "names": "이름",
+    "zones": "존",
+    "registrar": "등록기관 주소",
+    "viewing_key": "등록기관 뷰잉 키",
+    "registrar_note": "모든 명령은 등록기관 주소로 보내는 결제입니다. 그 뷰잉 키로 누구나 모든 명령을 읽고 레지스트리를 독립적으로 재구성할 수 있습니다.",
+    "chain": "온체인",
+    "reading_chain": "앵커 컨트랙트 읽는 중…",
+    "chain_root": "현재 앵커링된 루트",
+    "compare": "인덱서",
+    "matches": "이 루트를 제공함",
+    "behind": "이전에 앵커링된 루트를 제공함",
+    "not_anchored": "컨트랙트가 인정하지 않는 루트를 제공함",
+    "unknown": "비교할 수 없음",
+    "chain_error": "앵커 컨트랙트를 읽을 만큼 충분한 엔드포인트가 응답하지 않았습니다.",
+    "quorum_note": "브라우저에서 공개 엔드포인트 {total}개로부터 읽었으며, 그중 {count}개가 일치해야 합니다.",
+    "checkpoints": "최근 체크포인트",
+    "cp_idx": "체크포인트",
+    "cp_root": "루트",
+    "no_checkpoints": "아직 체크포인트가 없습니다."
+  },
+  "common": {
+    "copy": "복사",
+    "copied": "복사됨",
+    "copy_failed": "복사할 수 없음",
+    "loading": "불러오는 중…",
+    "load_more": "더 보기",
+    "retry": "다시 시도",
+    "view_on": "{site}에서 보기"
+  },
+  "error": {
+    "unreachable": "인덱서에 연결할 수 없습니다. 연결을 확인하거나 상태 페이지에서 다른 인덱서를 선택하세요.",
+    "timeout": "인덱서의 응답이 너무 오래 걸렸습니다.",
+    "rate_limited": "인덱서에 요청이 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+    "bad_answer": "인덱서가 이 익스플로러가 읽을 수 없는 응답을 보냈습니다.",
+    "updating": "인덱서가 이름을 업데이트하는 중입니다. 잠시 후 다시 시도하세요.",
+    "wrong_value": "인덱서가 이 요청을 거부했습니다.",
+    "indexer": "인덱서 응답: {message}",
+    "page": "이 페이지를 표시할 수 없습니다."
+  },
+  "notfound": {
+    "title": "찾을 수 없음",
+    "text": "그런 페이지는 여기에 없습니다.",
+    "home": "익스플로러로 돌아가기"
+  }
+}

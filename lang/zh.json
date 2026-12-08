@@ -1,0 +1,215 @@
+{
+  "site": {
+    "title": "PIVX Name 浏览器"
+  },
+  "header": {
+    "explorer": "浏览器"
+  },
+  "nav": {
+    "explorer": "浏览器",
+    "status": "状态",
+    "skip": "跳到内容"
+  },
+  "footer": {
+    "tagline": "PIVX Name 注册表的开源浏览器",
+    "register": "注册名称",
+    "docs": "文档",
+    "source": "源代码",
+    "language": "语言"
+  },
+  "search": {
+    "placeholder": "名称、所有者密钥、地址、区块或交易",
+    "button": "搜索",
+    "title": "搜索",
+    "nothing": "未找到与“{text}”相关的结果。",
+    "block_detail": "区块 {block} · {count} 个名称变更",
+    "tx_detail": "{name} 的一次变更",
+    "owner_detail": "所有者密钥：它当前和曾经持有的名称",
+    "address_detail": "地址：有名称当前或曾经指向它",
+    "address_unused": "地址：从未有名称指向它"
+  },
+  "home": {
+    "title": "PIVX Name 浏览器",
+    "subtitle": "PIVX Name 注册表中的每个名称、其所有者、地址和每次变更，逐个区块呈现，并在链上验证每个名称的证明。",
+    "search_hint": "试试 satoshi.pivx 这样的名称、区块高度、区块哈希、交易、所有者密钥或 ps1… 地址。",
+    "stat_names": "名称",
+    "stat_block": "已同步至区块",
+    "stat_checkpoint": "最新检查点",
+    "stat_status": "索引器",
+    "at_block": "位于区块 {block}",
+    "latest": "最新变更",
+    "live": "实时",
+    "filter": "显示操作",
+    "filter_all": "全部"
+  },
+  "op": {
+    "REG": "已注册",
+    "UPD": "地址已变更",
+    "CHG": "所有者已变更",
+    "LST": "已挂售",
+    "ULT": "已取消挂售",
+    "BUY": "已购买"
+  },
+  "col": {
+    "block": "区块",
+    "block_hash": "区块哈希",
+    "operation": "操作",
+    "name": "名称",
+    "owner": "所有者",
+    "destination": "目标地址",
+    "time": "时间"
+  },
+  "kind": {
+    "name": "名称",
+    "owner": "所有者密钥",
+    "address": "地址",
+    "block": "区块",
+    "tx": "交易"
+  },
+  "activity": {
+    "empty": "暂无变更。",
+    "hash_pending": "索引器尚未填入该区块的哈希",
+    "open_tx": "打开交易"
+  },
+  "name": {
+    "invalid": "这不是有效的名称：由字母、数字和连字符组成的一个标签、一个点，以及 .pivx、.private、.secure 或 .safe 中的一个区域。",
+    "registered": "已注册",
+    "not_registered": "未注册",
+    "for_sale": "出售中 · {price} {ticker}",
+    "on_sale": "出售中",
+    "free": "{name} 尚未注册，它可以是你的。",
+    "register": "在 pivx.name 上注册",
+    "now": "当前",
+    "price": "价格",
+    "created": "注册于区块",
+    "updated": "最后变更于区块",
+    "last_tx": "最后一笔交易",
+    "nonce": "Nonce",
+    "history": "历史",
+    "no_history": "该名称没有记录到任何变更。"
+  },
+  "verify": {
+    "checking": "正在检查证明…",
+    "checking_text": "正在折叠该名称的默克尔证明，并向 {chain} 查询其根是否已锚定。",
+    "verified": "已在链上验证",
+    "verified_text": "该名称的默克尔证明折叠后得到索引器给出的根，且 {chain} 上的锚定合约接受该根。验证在你的浏览器中完成：无需信任本网站或索引器。",
+    "mismatch": "证明不匹配",
+    "mismatch_text": "索引器给出的默克尔证明折叠后得不到它所声明的根。请勿依赖此结果；请在状态页面尝试其他索引器。",
+    "unanchored": "该根未锚定",
+    "unanchored_text": "{chain} 上的锚定合约不接受此证明的根。索引器可能暂时领先于节点，或并未跟随链：请再次检查，或尝试其他索引器。",
+    "unchecked": "无法检查",
+    "unchecked_text": "响应的 {chain} 节点太少，无法检查该根。证明本身是一致的；请稍后再检查。",
+    "again": "再次检查",
+    "root": "根",
+    "checkpoint": "检查点",
+    "checkpoint_value": "#{idx}，位于区块 {block}",
+    "evm_block": "读取时的 EVM 区块",
+    "contract": "锚定合约"
+  },
+  "owner": {
+    "subtitle": "所有者密钥持有名称，就像钱包持有币一样：谁掌握它的私钥，谁就能修改这些名称。",
+    "invalid": "这不是有效的所有者密钥：需为 64 位十六进制数字。",
+    "names": "当前持有的名称",
+    "no_names": "该密钥当前未持有任何名称。",
+    "activity": "变更",
+    "activity_note": "该密钥持有某名称期间该名称的每次变更，以及使它失去该名称的那次变更。"
+  },
+  "address": {
+    "subtitle": "名称所指向的 PIVX 屏蔽地址：发往这些名称的付款会到达这里。",
+    "invalid": "这不是有效的 PIVX 屏蔽地址。",
+    "names": "当前指向这里的名称",
+    "no_names": "当前没有名称指向该地址。",
+    "activity_note": "某名称指向这里期间的每次变更，以及使该名称改为指向别处的那次变更。"
+  },
+  "block": {
+    "invalid": "这既不是区块高度，也不是区块哈希。",
+    "changes": "该区块中的名称变更",
+    "empty": "该区块中没有名称变更。",
+    "empty_hash": "具有此哈希的区块中没有名称变更，或者索引器尚未填入该哈希：请尝试使用区块高度。",
+    "hash": "哈希",
+    "height": "高度"
+  },
+  "tx": {
+    "invalid": "这不是有效的交易 ID：需为 64 位十六进制数字。",
+    "none": "该交易没有变更任何名称。它可能不是 PIVX Name 命令，或是被注册表拒绝的命令。",
+    "owner_before": "之前的所有者",
+    "owner_after": "之后的所有者",
+    "destination_before": "之前的目标地址",
+    "destination_after": "之后的目标地址",
+    "paid": "支付价格",
+    "summary": {
+      "REG": "{name} 已注册。",
+      "UPD": "{name} 已指向另一个地址。",
+      "CHG": "{name} 已转给另一位所有者。",
+      "LST": "{name} 已挂售。",
+      "ULT": "{name} 已取消挂售。",
+      "BUY": "{name} 已从其所有者处购得。"
+    }
+  },
+  "status": {
+    "kind": "状态",
+    "title": "网络状态",
+    "subtitle": "本浏览器读取的索引器，以及它所依据的链。",
+    "indexer": "索引器",
+    "custom": "其他索引器…",
+    "use": "使用",
+    "indexer_note": "本浏览器只读取索引器的公开 API。任何 PIVX Name 索引器都可以：每个证明都同样会在链上验证。",
+    "bad_url": "请输入索引器的地址，例如 https://indexer.example.org",
+    "switched": "现在读取 {url}",
+    "indexer_state": "索引器",
+    "synced": "已同步",
+    "synced_text": "索引器的根就是链上最新锚定的根。",
+    "catching_up": "正在追赶",
+    "catching_up_text": "索引器尚未到达最新锚定的检查点。在此期间，它提供较早检查点的状态。",
+    "stopped": "已停止",
+    "stopped_text": "规则变更或回滚后，索引器正在等待其运营者处理。它提供其现有的状态。",
+    "last_block": "已同步至区块",
+    "last_checkpoint": "最新检查点",
+    "indexer_root": "索引器的根",
+    "anchored_root": "已锚定的根（按索引器读取）",
+    "epoch": "锚定纪元",
+    "names": "名称",
+    "zones": "区域",
+    "registrar": "注册商地址",
+    "viewing_key": "注册商查看密钥",
+    "registrar_note": "每条命令都是一笔发往注册商地址的付款。任何人都可以用它的查看密钥读取全部命令，并独立重建注册表。",
+    "chain": "链上",
+    "reading_chain": "正在读取锚定合约…",
+    "chain_root": "当前锚定的根",
+    "compare": "索引器",
+    "matches": "提供此根",
+    "behind": "提供较早锚定的根",
+    "not_anchored": "提供合约不接受的根",
+    "unknown": "无法比较",
+    "chain_error": "响应的节点太少，无法读取锚定合约。",
+    "quorum_note": "在你的浏览器中从 {total} 个公共节点读取，其中 {count} 个必须一致。",
+    "checkpoints": "最新检查点",
+    "cp_idx": "检查点",
+    "cp_root": "根",
+    "no_checkpoints": "暂无检查点。"
+  },
+  "common": {
+    "copy": "复制",
+    "copied": "已复制",
+    "copy_failed": "无法复制",
+    "loading": "加载中…",
+    "load_more": "加载更多",
+    "retry": "重试",
+    "view_on": "在 {site} 上查看"
+  },
+  "error": {
+    "unreachable": "无法连接索引器。请检查你的网络连接，或在状态页面选择其他索引器。",
+    "timeout": "索引器响应时间过长。",
+    "rate_limited": "对索引器的请求过多：请稍候再试。",
+    "bad_answer": "索引器给出的响应本浏览器无法读取。",
+    "updating": "索引器正在更新名称：请稍后再试。",
+    "wrong_value": "索引器拒绝了此请求。",
+    "indexer": "索引器回复：{message}",
+    "page": "无法显示此页面。"
+  },
+  "notfound": {
+    "title": "未找到",
+    "text": "这里没有这个页面。",
+    "home": "返回浏览器"
+  }
+}

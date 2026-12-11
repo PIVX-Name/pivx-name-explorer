@@ -197,7 +197,7 @@ function fakeEndpoints(answer) {
 describe('the anchor contract through the endpoints', () => {
     afterEach(() => mock.restoreAll());
 
-    it('has a sane configuration: five endpoints, two of which must agree', () => {
+    it('has a sane configuration: distinct endpoints, enough of them for the quorum', () => {
         assert.equal(new Set(ANCHOR.rpcs).size, ANCHOR.rpcs.length);
         assert.ok(ANCHOR.minAgree >= 2 && ANCHOR.minAgree <= ANCHOR.rpcs.length);
         assert.match(ANCHOR.contract, /^0x[0-9a-f]{40}$/);
@@ -207,7 +207,7 @@ describe('the anchor contract through the endpoints', () => {
         const heights = [100, 105, 103, null, 99];
         fakeEndpoints((url) => {
             const h = heights[ANCHOR.rpcs.indexOf(url)];
-            if (h === null) {
+            if (typeof h !== 'number') {
                 throw new Error('down');
             }
             return '0x' + h.toString(16);

@@ -1,6 +1,6 @@
 {
   "name": "pivx-name-explorer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Explorer of the PIVX Name registry (explorer.pivx.name)",
   "private": true,
   "license": "GPL-3.0-only",

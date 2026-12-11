@@ -24,6 +24,9 @@ export const ANCHOR = {
         'https://bsc-dataseed.ninicoin.io',
         'https://bsc-rpc.publicnode.com',
         'https://bsc-mainnet.public.blastapi.io',
+        'https://bsc.api.pocket.network',
+        'https://public-bsc.nownodes.io',
+        'https://rpc-bsc.48.club',
     ],
     minAgree: 2,
 };

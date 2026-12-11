@@ -17,7 +17,7 @@ The explorer is a static site with no backend. It reads a PIVX Name indexer over
 
 ## The proof check
 
-- **Verified on-chain**: the name's Merkle proof folds to the root the indexer gave, and that root is the one the anchor contract holds now (`currentRoot`), read from five public BNB Smart Chain endpoints, two of which must agree.
+- **Verified on-chain**: the name's Merkle proof folds to the root the indexer gave, and that root is the one the anchor contract holds now (`currentRoot`), read from eight public BNB Smart Chain endpoints, two of which must agree.
 - **Verified at an earlier checkpoint**: the proof folds to a root the contract accepted before; the name may have changed since.
 - Operations: `REG` (registered), `UPD` (address changed), `CHG` (owner changed), `LST` (listed for sale), `ULT` (removed from sale), `BUY` (bought).
 

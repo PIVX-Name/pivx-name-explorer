@@ -39,7 +39,7 @@ the browser:
 1. the name's Merkle proof must fold to the root the indexer gave (the leaf and node hashing of
    `pins_core`, the library of the registry's proof circuit), and
 2. that root must be the one the anchor contract on BNB Smart Chain holds now (`currentRoot`,
-   with `verifyRootValidity` for the PIVX block of its checkpoint), read from five public
+   with `verifyRootValidity` for the PIVX block of its checkpoint), read from eight public
    endpoints, two of which must give the same answer, at a block at least two of them have
    reached.
 
@@ -50,7 +50,7 @@ since (an indexer that has not caught up yet, or one that holds a newer state ba
 does not fold, or a root the contract does not accept, is shown as such. The rules are in
 [js/verify.js](js/verify.js); the proof's are those MyPIVXWallet applies (`scripts/utils.pins.js`).
 
-The browser talks to the indexer (`https://indexer.pivx.name` by default) and the five BNB Smart
+The browser talks to the indexer (`https://indexer.pivx.name` by default) and the eight BNB Smart
 Chain endpoints in [js/config.js](js/config.js), and to nothing else: the fonts are served with
 the site, and there are no cookies, analytics or third-party scripts. It keeps three choices in
 `localStorage`: the language (`explorer.lang`), the indexer picked on the status page

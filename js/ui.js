@@ -151,14 +151,16 @@ export function activityRows(rows, { hideName = false, fresh = new Set() } = {})
             <td class="text-right">${timeCell(r.domain_ts, { wrap: true })}</td>
         </tr>`;
     }).join('');
+    // The time goes under the operation, to the right, when the two do not fit side by side (a
+    // phone, a long name of the operation or of the time in some languages).
     const cards = rows.map((r) => `<div class="activity-card glass rounded-2xl p-4 space-y-2.5 ${fresh.has(rowKey(r)) ? 'row-fresh' : ''}">
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <a href="/tx/${escapeHtml(r.domain_tx)}" data-link>${opBadge(r.op)}</a>
-                ${timeCell(r.domain_ts)}
+                <span class="ml-auto">${timeCell(r.domain_ts)}</span>
             </div>
             ${hideName ? '' : `<div class="text-lg">${nameLink(r.domain_name)}</div>`}
             ${priceCell(r) ? `<div>${priceCell(r)}</div>` : ''}
-            <dl class="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1.5 text-sm items-center">
+            <dl class="activity-fields text-sm">
                 <dt class="text-white/50">${escapeHtml(t('col.block'))}</dt><dd class="flex flex-wrap items-center gap-2">${blockLink(r.domain_block_id)}${r.domain_block_hash ? chip(r.domain_block_hash, { href: '/block/' + r.domain_block_hash, keep: 6 }) : ''}</dd>
                 <dt class="text-white/50">${escapeHtml(t('col.owner'))}</dt><dd>${changed(r.prev_owner_pubkey, r.owner_pubkey, ownerChip)}</dd>
                 <dt class="text-white/50">${escapeHtml(t('col.destination'))}</dt><dd>${changed(r.prev_target_address, r.target_address, addressChip)}</dd>

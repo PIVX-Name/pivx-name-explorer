@@ -427,13 +427,44 @@ select.glass-input option { background: #2d1b4e; color: #fff; }
 
 .verify-box {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
     height: 100%;
     padding: 1.5rem;
     border-radius: 1.5rem;
     border: 1px solid;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+}
+/* From 640px the icon stands beside the text. On a phone it goes above, so that the text has the
+   whole width of the box: beside it the root did not fit. */
+@media (min-width: 640px) { .verify-box { flex-direction: row; gap: 1rem; } }
+/* The proof's figures: each under its label on a phone, beside it from 640px. */
+.verify-figures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    align-items: center;
+}
+.verify-figures dd + dt { margin-top: 0.4rem; }
+@media (min-width: 640px) {
+    .verify-figures { grid-template-columns: auto minmax(0, 1fr); }
+    .verify-figures dd + dt { margin-top: 0; }
+}
+/* An activity card's fields: each value right of its label, and under it on a screen under 360px.
+   At 320px a long label ("Прызначэнне") and a key beside it left nothing to spare, and overflowed
+   where the page has a scrollbar that takes room. */
+.activity-fields {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.375rem;
+    align-items: center;
+}
+@media (max-width: 359.98px) {
+    .activity-fields { grid-template-columns: minmax(0, 1fr); row-gap: 0.125rem; }
+    .activity-fields dd + dt { margin-top: 0.4rem; }
 }
 .verify-icon {
     flex-shrink: 0;

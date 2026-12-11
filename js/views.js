@@ -206,12 +206,18 @@ function savedFilter() {
     return saved.length && saved.length < OPS.length ? saved : [];
 }
 
+/**
+ * A figure of the home page: a tile from 640px, on a phone a row with the value right of its label,
+ * and under it when the two do not fit. Two tiles a row left a phone too little room for the block
+ * height, and for a label of one long word some languages have ("Синхронизирован").
+ */
 function statCard(icon, labelKey, valueHtml, href = null) {
     const inner = `<div class="flex items-center gap-2 text-white/50 text-xs font-semibold uppercase tracking-wider">${icon}<span>${escapeHtml(t(labelKey))}</span></div>
-            <div class="mt-2 text-2xl font-bold tracking-tight">${valueHtml}</div>`;
+            <div class="ml-auto sm:ml-0 sm:mt-2 text-right sm:text-left text-xl sm:text-2xl font-bold tracking-tight">${valueHtml}</div>`;
+    const cls = 'stat-card glass rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:block';
     return href
-        ? `<a href="${href}" data-link class="stat-card glass rounded-2xl p-5 block hover:bg-white/10 transition-colors">${inner}</a>`
-        : `<div class="stat-card glass rounded-2xl p-5">${inner}</div>`;
+        ? `<a href="${href}" data-link class="${cls} hover:bg-white/10 transition-colors">${inner}</a>`
+        : `<div class="${cls}">${inner}</div>`;
 }
 
 /** The indexer's state in a word, from /v1.0/info. */
@@ -235,7 +241,7 @@ export async function homeView(view, params, ctx) {
             <div class="mt-8 max-w-3xl mx-auto">${searchForm('homeSearch', true)}</div>
             <p class="mt-3 text-xs text-white/40">${escapeHtml(t('home.search_hint'))}</p>
         </section>
-        <section id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
+        <section id="stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
             ${['home.stat_names', 'home.stat_block', 'home.stat_checkpoint', 'home.stat_status']
                 .map((k) => statCard('', k, '<span class="skeleton w-24 h-7"></span>')).join('')}
         </section>
@@ -295,14 +301,14 @@ export async function homeView(view, params, ctx) {
         const cp = info.last_checkpoint;
         view.querySelector('#stats').innerHTML = [
             statCard(ICONS.tag, 'home.stat_names', escapeHtml(formatInt(info.domains_count))),
-            statCard(ICONS.cube, 'home.stat_block', blockLink(info.last_processed_coin_block, 'text-2xl')),
+            statCard(ICONS.cube, 'home.stat_block', blockLink(info.last_processed_coin_block)),
             statCard(ICONS.shield, 'home.stat_checkpoint', cp ? `#${escapeHtml(formatInt(cp.idx))}` +
                 `<span class="block text-xs font-normal text-white/50 mt-1">${tHtml('home.at_block', { block: formatInt(cp.block_id) })}</span>` : '—'),
             statCard(ICONS.pulse, 'home.stat_status', `<span class="pill ${state.cls}">${escapeHtml(t(state.key))}</span>`, '/status'),
         ].join('');
     } catch (e) {
         if (ctx.alive()) {
-            view.querySelector('#stats').innerHTML = `<div class="col-span-2 lg:col-span-4">${emptyState(escapeHtml(errorText(e)))}</div>`;
+            view.querySelector('#stats').innerHTML = `<div class="col-span-full">${emptyState(escapeHtml(errorText(e)))}</div>`;
         }
     }
 }
@@ -331,7 +337,7 @@ function verifyBox(state, answer, result = {}) {
             <div class="min-w-0">
                 <div class="font-semibold">${escapeHtml(t(titleKey))}</div>
                 <p class="text-sm mt-1 opacity-80">${tHtml(textKey, { chain: ANCHOR.chainName })}</p>
-                <dl class="mt-3 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-xs items-center">
+                <dl class="verify-figures mt-3 text-xs">
                     <dt class="opacity-60">${escapeHtml(t('verify.root'))}</dt><dd>${chip(root, { keep: 10 })}</dd>
                     ${cpHtml ? `<dt class="opacity-60">${escapeHtml(t('verify.checkpoint'))}</dt><dd>${cpHtml}</dd>` : ''}
                     ${result.block ? `<dt class="opacity-60">${escapeHtml(t('verify.evm_block'))}</dt><dd class="font-mono">${escapeHtml(formatInt(result.block))}</dd>` : ''}
@@ -350,7 +356,7 @@ export async function nameView(view, { value }, ctx) {
         return;
     }
     view.innerHTML = `${pageHead('kind.name', ICONS.tag, `<span class="name-title">${escapeHtml(name)}</span> <span id="nameStatus" class="align-middle"></span>`)}
-        <div id="nameState" class="grid lg:grid-cols-[1fr,380px] gap-4 sm:gap-6 mb-12">${spinner()}</div>
+        <div id="nameState" class="grid grid-cols-1 lg:grid-cols-[1fr,380px] gap-4 sm:gap-6 mb-12">${spinner()}</div>
         <section>${sectionTitle('name.history')}<div id="nameActivity"></div></section>`;
     mountActivity(view.querySelector('#nameActivity'), 'name',
         (cursor) => api.activity('name', name, { count: PAGE_SIZE, cursor }), { hideName: true, emptyKey: 'name.no_history' });
@@ -390,7 +396,7 @@ export async function nameView(view, { value }, ctx) {
                 ${field('col.owner', chip(answer.owner_pubkey, { href: '/owner/' + answer.owner_pubkey, full: true }))}
                 ${field('col.destination', chip(answer.target_address, { href: '/address/' + answer.target_address, full: true }))}
                 ${forSale ? field('name.price', `<span class="text-fuchsia-200 font-semibold">${escapeHtml(formatPiv(answer.price))} ${COIN.ticker}</span>`) : ''}
-                <div class="grid sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     ${field('name.created', answer.created_block_id ? blockLink(answer.created_block_id) : '—')}
                     ${field('name.updated', answer.updated_block_id ? blockLink(answer.updated_block_id) : '—')}
                 </div>
@@ -580,7 +586,7 @@ export async function txView(view, { value }, ctx) {
     body.innerHTML = `<div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-4xl">
             <div class="flex flex-wrap items-center gap-3 mb-6">${opBadge(r.op)} ${nameLink(r.domain_name, 'text-2xl')}</div>
             <p class="text-white/70 mb-6">${escapeHtml(t('tx.summary.' + r.op, { name: r.domain_name }))}</p>
-            <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
                 ${field('col.block', blockLink(r.domain_block_id))}
                 ${field('col.time', `${timeCell(r.domain_ts)} <span class="text-white/40 text-xs block">${escapeHtml(formatDate(r.domain_ts, currentLanguage()))}</span>`)}
                 ${field('col.block_hash', r.domain_block_hash ? chip(r.domain_block_hash, { href: '/block/' + r.domain_block_hash, keep: 12 }) : `<span class="text-white/40">${escapeHtml(t('activity.hash_pending'))}</span>`)}
@@ -667,7 +673,7 @@ export async function statusView(view, params, ctx) {
             </form>
             <p class="text-xs text-white/40 mt-3">${escapeHtml(t('status.indexer_note'))}</p>
         </section>
-        <div class="grid lg:grid-cols-2 gap-6 mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
             <section id="indexerInfo" class="glass-panel rounded-3xl p-6">${spinner()}</section>
             <section id="chainInfo" class="glass-panel rounded-3xl p-6">${spinner('status.reading_chain')}</section>
         </div>
@@ -708,7 +714,7 @@ export async function statusView(view, params, ctx) {
         }
         const state = syncState(info);
         const cp = info.last_checkpoint;
-        infoEl.innerHTML = `<div class="flex items-center justify-between gap-3 mb-5">
+        infoEl.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-5">
                 <h2 class="text-lg font-semibold">${escapeHtml(t('status.indexer_state'))}</h2><span class="pill ${state.cls}">${escapeHtml(t(state.key))}</span></div>
             <p class="text-sm text-white/60 mb-5">${escapeHtml(t(state.key + '_text'))}</p>
             <dl class="space-y-4">
@@ -716,7 +722,7 @@ export async function statusView(view, params, ctx) {
                 ${field('status.last_checkpoint', cp ? tHtml('verify.checkpoint_value', { idx: formatInt(cp.idx), block: { html: blockLink(cp.block_id) } }) : '—')}
                 ${field('status.indexer_root', chip(info.indexer_smt_root, { keep: 12 }))}
                 ${field('status.anchored_root', chip(info.anchored_smt_root, { keep: 12 }))}
-                <div class="grid sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     ${field('status.epoch', `<span class="font-mono">${escapeHtml(String(info.anchored_epoch))}</span>`)}
                     ${field('status.names', escapeHtml(formatInt(info.domains_count)))}
                 </div>
@@ -729,7 +735,7 @@ export async function statusView(view, params, ctx) {
 
     // The chain's own word, read here and not through the indexer.
     const drawChain = (inner) => {
-        chainEl.innerHTML = `<div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-lg font-semibold">${escapeHtml(t('status.chain'))}</h2>
+        chainEl.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-5"><h2 class="text-lg font-semibold">${escapeHtml(t('status.chain'))}</h2>
             <span class="pill pill-muted">${escapeHtml(ANCHOR.chainName)}</span></div>
             <dl class="space-y-4">
                 ${field('verify.contract', `<a class="ext-link font-mono" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 12) + '…' + ANCHOR.contract.slice(-10))} ${ICONS.external}</a>`)}

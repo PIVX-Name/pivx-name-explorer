@@ -7,7 +7,7 @@ import { ANCHOR, COIN, LINKS, LIVE_REFRESH_MS, NAMES_PAGE_SIZE, PAGE_SIZE } from
 import { currentLanguage, t, tHtml } from './i18n.js';
 import {
     activityFrame, activityRows, blockLink, chip, emptyState, errorState, errorText, externalUrl, field, ICONS,
-    nameLink, OPS, opBadge, pageHead, rowKey, sectionTitle, spinner, timeCell,
+    nameLink, OPS, opBadge, pageHead, sectionTitle, spinner, timeCell,
 } from './ui.js';
 import { escapeHtml, formatDate, formatInt, formatPiv, store } from './util.js';
 import { anchoredRoot, isAddress, isName, isRootValid, pinnedBlock, verifyName } from './verify.js';
@@ -16,6 +16,9 @@ const HEX64 = /^[0-9a-f]{64}$/;
 // What a search text may hold: the characters of names, hex and addresses. Anything else matches
 // nothing, and is never sent.
 const SEARCH_TEXT = /^[a-z0-9.-]{1,128}$/;
+// The most pages a live list reads to catch up with the changes since its last look (see
+// api.rowsSince()); past that it is read again from the top.
+const REFRESH_MAX_PAGES = 4;
 
 function setTitle(subject) {
     document.title = subject ? `${subject} · ${t('site.title')}` : t('site.title');
@@ -90,27 +93,38 @@ function mountActivity(container, id, fetchPage, { hideName = false, emptyKey = 
 
     return {
         reload: () => load(true),
-        /** The newest page again: the rows not on the list yet go on top, highlighted. */
+        /**
+         * The rows that came since the last look go on top, highlighted: all of them, however many
+         * pages they fill (up to REFRESH_MAX_PAGES; past that the list is read again). A list that
+         * was empty, or could not be read, gets its first page.
+         */
         async refresh() {
-            if (busy || rows.length === 0) {
+            if (busy) {
                 return;
             }
             const mine = generation;
-            let page;
+            const empty = rows.length === 0;
+            let added;
             try {
-                page = await fetchPage(null);
+                added = empty ? await fetchPage(null) : await api.rowsSince(rows, fetchPage, PAGE_SIZE, REFRESH_MAX_PAGES);
             } catch (e) {
                 return;
             }
             if (mine !== generation || busy) {
                 return;
             }
-            const known = new Set(rows.map(rowKey));
-            const added = page.filter((r) => !known.has(rowKey(r)));
+            if (added === null) {
+                load(true);
+                return;
+            }
             if (added.length === 0) {
                 return;
             }
-            fresh = new Set(added.map(rowKey));
+            if (empty) {
+                stateEl.innerHTML = '';
+                more.classList.toggle('hidden', added.length < PAGE_SIZE);
+            }
+            fresh = new Set(added.map(api.rowKey));
             rows = added.concat(rows);
             draw();
         },
@@ -128,18 +142,23 @@ function resultHref(r) {
     }
 }
 
-// The answer of the last search, for its results page not to ask again.
+// The answer of the search just run, for the results page it opens not to ask again. That page
+// takes it once: shown again later (the back button, a reload), it asks anew.
 let lastSearch = null;
 
-/** Runs a search box's text: straight to the one thing it matched, else to the list of matches. */
+/**
+ * Runs a search box's text: straight to the one thing it matched, else to the list of matches. The
+ * page is drawn again when it is the one shown already (the same text searched again, after an
+ * error, say).
+ */
 export async function runSearch(text, ctx) {
     const q = String(text).trim().toLowerCase();
     if (q === '') {
         return;
     }
     if (!SEARCH_TEXT.test(q)) {
-        lastSearch = { q, results: [] };
-        ctx.navigate('/search/' + encodeURIComponent(q));
+        lastSearch = null;
+        ctx.navigate('/search/' + encodeURIComponent(q), true);
         return;
     }
     let results;
@@ -149,8 +168,13 @@ export async function runSearch(text, ctx) {
         ctx.toast(errorText(e), true);
         return;
     }
-    lastSearch = { q, results };
-    ctx.navigate(results.length === 1 ? resultHref(results[0]) : '/search/' + q);
+    if (results.length === 1) {
+        lastSearch = null;
+        ctx.navigate(resultHref(results[0]), true);
+    } else {
+        lastSearch = { q, results };
+        ctx.navigate('/search/' + q, true);
+    }
 }
 
 function searchForm(id, large) {
@@ -293,12 +317,18 @@ function verifyBox(state, answer, result = {}) {
     const styles = {
         checking: ['verify-checking', ICONS.shield, 'verify.checking', 'verify.checking_text'],
         verified: ['verify-good', ICONS.shield, 'verify.verified', 'verify.verified_text'],
+        earlier: ['verify-warn', ICONS.alert, 'verify.earlier', 'verify.earlier_text'],
         mismatch: ['verify-bad', ICONS.alert, 'verify.mismatch', 'verify.mismatch_text'],
         unanchored: ['verify-bad', ICONS.alert, 'verify.unanchored', 'verify.unanchored_text'],
         unchecked: ['verify-unknown', ICONS.question, 'verify.unchecked', 'verify.unchecked_text'],
     };
     const [cls, icon, titleKey, textKey] = styles[state];
     const root = result.root || answer?.smt_root || '';
+    // The checkpoint of the proof's root: the block the contract recorded for it once that is read,
+    // with the indexer's number for it only when the indexer names the same block. Until then (and
+    // when the chain could not say), the indexer's word.
+    const indexerCp = cp ? tHtml('verify.checkpoint_value', { idx: formatInt(cp.idx), block: { html: blockLink(cp.block_id) } }) : '';
+    const cpHtml = result.height ? (cp && cp.block_id === result.height ? indexerCp : blockLink(result.height)) : indexerCp;
     return `<div class="verify-box ${cls}">
             <div class="verify-icon">${state === 'checking' ? '<span class="spinner"></span>' : icon}</div>
             <div class="min-w-0">
@@ -306,11 +336,11 @@ function verifyBox(state, answer, result = {}) {
                 <p class="text-sm mt-1 opacity-80">${tHtml(textKey, { chain: ANCHOR.chainName })}</p>
                 <dl class="mt-3 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-xs items-center">
                     <dt class="opacity-60">${escapeHtml(t('verify.root'))}</dt><dd>${chip(root, { keep: 10 })}</dd>
-                    ${cp ? `<dt class="opacity-60">${escapeHtml(t('verify.checkpoint'))}</dt><dd>${tHtml('verify.checkpoint_value', { idx: formatInt(cp.idx), block: { html: blockLink(cp.block_id) } })}</dd>` : ''}
+                    ${cpHtml ? `<dt class="opacity-60">${escapeHtml(t('verify.checkpoint'))}</dt><dd>${cpHtml}</dd>` : ''}
                     ${result.block ? `<dt class="opacity-60">${escapeHtml(t('verify.evm_block'))}</dt><dd class="font-mono">${escapeHtml(formatInt(result.block))}</dd>` : ''}
                     <dt class="opacity-60">${escapeHtml(t('verify.contract'))}</dt><dd><a class="ext-link" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 10) + '…' + ANCHOR.contract.slice(-8))} ${ICONS.external}</a></dd>
                 </dl>
-                ${state === 'unchecked' || state === 'unanchored' || state === 'mismatch' ? `<button type="button" data-reverify class="btn-glass mt-3 text-xs">${escapeHtml(t('verify.again'))}</button>` : ''}
+                ${state !== 'checking' && state !== 'verified' ? `<button type="button" data-reverify class="btn-glass mt-3 text-xs">${escapeHtml(t('verify.again'))}</button>` : ''}
             </div>
         </div>`;
 }
@@ -372,17 +402,17 @@ export async function nameView(view, { value }, ctx) {
         </div>
         <div id="verifyBox">${verifyBox('checking', answer)}</div>`;
 
+    // Not waited for: the page is drawn, and the check (which can take seconds) fills its box in.
     const verifyEl = stateEl.querySelector('#verifyBox');
-    const check = async () => {
-        verifyEl.innerHTML = verifyBox('checking', answer);
-        const result = await verifyName(answer, name);
+    verifyName(answer, name).catch((e) => ({ state: 'unchecked', reason: e.message })).then((result) => {
         if (!ctx.alive()) {
             return;
         }
         verifyEl.innerHTML = verifyBox(result.state, answer, result);
-        verifyEl.querySelector('[data-reverify]')?.addEventListener('click', check);
-    };
-    check();
+        // Checked again from a new answer of the indexer: one that has caught up since gives a
+        // newer root, and the same answer could only be read as it was.
+        verifyEl.querySelector('[data-reverify]')?.addEventListener('click', () => nameView(view, { value }, ctx));
+    });
 }
 
 // --- owner and address ------------------------------------------------------------------------
@@ -549,8 +579,10 @@ export async function searchView(view, { value }, ctx) {
     form.querySelector('input').value = q;
     wireSearch(form, ctx);
     let results;
-    if (lastSearch && lastSearch.q === q) {
-        results = lastSearch.results;
+    const given = lastSearch;
+    lastSearch = null;
+    if (given && given.q === q) {
+        results = given.results;
     } else if (!SEARCH_TEXT.test(q)) {
         results = [];
     } else {
@@ -630,20 +662,23 @@ export async function statusView(view, params, ctx) {
         ctx.navigate('/status', true);
     });
 
-    let info = null;
+    // The three parts are read at once: the indexer's state, the chain's word, and the checkpoints.
+    // Only the comparison of the indexer's root with the chain's waits for both.
     const infoEl = view.querySelector('#indexerInfo');
-    try {
-        info = await api.info();
-    } catch (e) {
-        if (ctx.alive()) {
-            infoEl.innerHTML = errorState(e);
-            infoEl.querySelector('[data-retry]')?.addEventListener('click', () => statusView(view, params, ctx));
+    const chainEl = view.querySelector('#chainInfo');
+    const cpEl = view.querySelector('#checkpoints');
+    const infoRead = api.info().then((info) => ({ info }), (error) => ({ error }));
+
+    const showInfo = async () => {
+        const { info, error } = await infoRead;
+        if (!ctx.alive()) {
+            return;
         }
-    }
-    if (!ctx.alive()) {
-        return;
-    }
-    if (info) {
+        if (error) {
+            infoEl.innerHTML = errorState(error);
+            infoEl.querySelector('[data-retry]')?.addEventListener('click', () => statusView(view, params, ctx));
+            return;
+        }
         const state = syncState(info);
         const cp = info.last_checkpoint;
         infoEl.innerHTML = `<div class="flex items-center justify-between gap-3 mb-5">
@@ -663,10 +698,9 @@ export async function statusView(view, params, ctx) {
                 ${info.registrar_viewing_key ? field('status.viewing_key', chip(info.registrar_viewing_key, { keep: 12 })) : ''}
             </dl>
             ${info.registrar_viewing_key ? `<p class="text-xs text-white/40 mt-4">${escapeHtml(t('status.registrar_note'))}</p>` : ''}`;
-    }
+    };
 
     // The chain's own word, read here and not through the indexer.
-    const chainEl = view.querySelector('#chainInfo');
     const drawChain = (inner) => {
         chainEl.innerHTML = `<div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-lg font-semibold">${escapeHtml(t('status.chain'))}</h2>
             <span class="pill pill-muted">${escapeHtml(ANCHOR.chainName)}</span></div>
@@ -675,51 +709,59 @@ export async function statusView(view, params, ctx) {
                 ${inner}
             </dl>`;
     };
-    try {
-        const block = await pinnedBlock();
-        const root = await anchoredRoot(block);
-        if (!ctx.alive()) {
-            return;
-        }
-        let compare = '';
-        if (info) {
-            if (info.indexer_smt_root === root) {
-                compare = `<span class="pill pill-good">${escapeHtml(t('status.matches'))}</span>`;
-            } else {
-                // Behind is normal for a while after an anchoring; anything else is not.
-                const known = await isRootValid(info.indexer_smt_root, block).catch(() => null);
-                compare = known === true
-                    ? `<span class="pill pill-warn">${escapeHtml(t('status.behind'))}</span>`
-                    : `<span class="pill pill-bad">${escapeHtml(t(known === false ? 'status.not_anchored' : 'status.unknown'))}</span>`;
+    const showChain = async () => {
+        try {
+            const block = await pinnedBlock();
+            const root = await anchoredRoot(block);
+            const { info } = await infoRead;
+            if (!ctx.alive()) {
+                return;
+            }
+            let compare = '';
+            if (info) {
+                if (info.indexer_smt_root === root) {
+                    compare = `<span class="pill pill-good">${escapeHtml(t('status.matches'))}</span>`;
+                } else {
+                    // Behind is normal for a while after an anchoring; anything else is not. A root
+                    // that is not 64 hex digits is no root the contract could hold, and is not sent.
+                    const known = typeof info.indexer_smt_root === 'string' && HEX64.test(info.indexer_smt_root)
+                        ? await isRootValid(info.indexer_smt_root, block).catch(() => null) : false;
+                    compare = known === true
+                        ? `<span class="pill pill-warn">${escapeHtml(t('status.behind'))}</span>`
+                        : `<span class="pill pill-bad">${escapeHtml(t(known === false ? 'status.not_anchored' : 'status.unknown'))}</span>`;
+                }
+            }
+            if (!ctx.alive()) {
+                return;
+            }
+            drawChain(`${field('status.chain_root', chip(root, { keep: 12 }))}
+                ${field('verify.evm_block', `<span class="font-mono">${escapeHtml(formatInt(block))}</span>`)}
+                ${compare ? field('status.compare', compare) : ''}
+                <p class="text-xs text-white/40">${escapeHtml(t('status.quorum_note', { count: ANCHOR.minAgree, total: ANCHOR.rpcs.length }))}</p>`);
+        } catch (e) {
+            if (ctx.alive()) {
+                drawChain(`<p class="text-sm text-amber-200">${escapeHtml(t('status.chain_error'))}</p><p class="text-xs text-white/40 font-mono break-all">${escapeHtml(e.message)}</p>`);
             }
         }
-        if (!ctx.alive()) {
-            return;
-        }
-        drawChain(`${field('status.chain_root', chip(root, { keep: 12 }))}
-            ${field('verify.evm_block', `<span class="font-mono">${escapeHtml(formatInt(block))}</span>`)}
-            ${compare ? field('status.compare', compare) : ''}
-            <p class="text-xs text-white/40">${escapeHtml(t('status.quorum_note', { count: ANCHOR.minAgree, total: ANCHOR.rpcs.length }))}</p>`);
-    } catch (e) {
-        if (ctx.alive()) {
-            drawChain(`<p class="text-sm text-amber-200">${escapeHtml(t('status.chain_error'))}</p><p class="text-xs text-white/40 font-mono break-all">${escapeHtml(e.message)}</p>`);
-        }
-    }
+    };
 
-    const cpEl = view.querySelector('#checkpoints');
-    try {
-        const list = await api.checkpoints(20);
-        if (!ctx.alive()) {
-            return;
+    const showCheckpoints = async () => {
+        try {
+            const list = await api.checkpoints(20);
+            if (!ctx.alive()) {
+                return;
+            }
+            cpEl.innerHTML = list.length === 0 ? emptyState(escapeHtml(t('status.no_checkpoints'))) : `<div class="glass-panel rounded-3xl overflow-hidden"><div class="overflow-x-auto">
+                <table class="activity-table w-full text-sm"><thead><tr><th>${escapeHtml(t('status.cp_idx'))}</th><th>${escapeHtml(t('col.block'))}</th><th>${escapeHtml(t('status.cp_root'))}</th></tr></thead>
+                <tbody>${list.map((c) => `<tr><td class="font-mono">#${escapeHtml(formatInt(c.idx))}</td><td>${blockLink(c.block_id)}</td><td>${chip(c.smt_root, { keep: 16 })}</td></tr>`).join('')}</tbody></table></div></div>`;
+        } catch (e) {
+            if (ctx.alive()) {
+                cpEl.innerHTML = errorState(e);
+            }
         }
-        cpEl.innerHTML = list.length === 0 ? emptyState(escapeHtml(t('status.no_checkpoints'))) : `<div class="glass-panel rounded-3xl overflow-hidden"><div class="overflow-x-auto">
-            <table class="activity-table w-full text-sm"><thead><tr><th>${escapeHtml(t('status.cp_idx'))}</th><th>${escapeHtml(t('col.block'))}</th><th>${escapeHtml(t('status.cp_root'))}</th></tr></thead>
-            <tbody>${list.map((c) => `<tr><td class="font-mono">#${escapeHtml(formatInt(c.idx))}</td><td>${blockLink(c.block_id)}</td><td>${chip(c.smt_root, { keep: 16 })}</td></tr>`).join('')}</tbody></table></div></div>`;
-    } catch (e) {
-        if (ctx.alive()) {
-            cpEl.innerHTML = errorState(e);
-        }
-    }
+    };
+
+    await Promise.all([showInfo(), showChain(), showCheckpoints()]);
 }
 
 export function notFoundView(view) {

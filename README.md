@@ -38,13 +38,17 @@ the browser:
 
 1. the name's Merkle proof must fold to the root the indexer gave (the leaf and node hashing of
    `pins_core`, the library of the registry's proof circuit), and
-2. the anchor contract on BNB Smart Chain must accept that root (`isRootValid`), read from five
-   public endpoints, two of which must give the same answer, at a block at least two of them have
+2. that root must be the one the anchor contract on BNB Smart Chain holds now (`currentRoot`,
+   with `verifyRootValidity` for the PIVX block of its checkpoint), read from five public
+   endpoints, two of which must give the same answer, at a block at least two of them have
    reached.
 
-Only then does the page say **Verified on-chain**. A proof that does not fold, or a root the
-contract does not accept, is shown as such; the rules are those MyPIVXWallet applies
-(`scripts/utils.pins.js`) and are in [js/verify.js](js/verify.js).
+Only then does the page say **Verified on-chain**: the name as of the last checkpoint. The
+contract also stands by its earlier roots, and a proof for one of them shows the name as it was
+then: the page says **Verified at an earlier checkpoint**, a warning, as the name may have changed
+since (an indexer that has not caught up yet, or one that holds a newer state back). A proof that
+does not fold, or a root the contract does not accept, is shown as such. The rules are in
+[js/verify.js](js/verify.js); the proof's are those MyPIVXWallet applies (`scripts/utils.pins.js`).
 
 The browser talks to the indexer (`https://indexer.pivx.name` by default) and the five BNB Smart
 Chain endpoints in [js/config.js](js/config.js), and to nothing else: the fonts are served with
@@ -100,8 +104,9 @@ The site is the repository's files as they are, served by any web server that:
   `scripts/`, `tools/`, `node_modules/` and the rest `tools/verify.py` leaves out).
 
 [resources/nginx/explorer.conf](resources/nginx/explorer.conf) does all of it for nginx, with the
-security headers. The indexer must answer cross-origin requests (`Access-Control-Allow-Origin`),
-as the indexer's own nginx configuration does.
+security headers, and answers Let's Encrypt's HTTP-01 challenges on plain http (from a webroot of
+their own, so that renewing the certificate keeps working). The indexer must answer cross-origin
+requests (`Access-Control-Allow-Origin`), as the indexer's own nginx configuration does.
 
 ## Layout
 

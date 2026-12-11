@@ -464,6 +464,13 @@ select.glass-input option { background: #2d1b4e; color: #fff; }
     color: #fef3c7;
 }
 .verify-unknown .verify-icon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+/* A proof of an earlier checkpoint: checked, but maybe not the name as it is now. */
+.verify-warn {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.04));
+    border-color: rgba(251, 146, 60, 0.45);
+    color: #ffedd5;
+}
+.verify-warn .verify-icon { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
 
 /* --- loading -------------------------------------------------------------------------------- */
 

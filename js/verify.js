@@ -1,11 +1,14 @@
 // Checks what the indexer says about a name against the chain, in the visitor's browser: the
-// name's Merkle proof must fold to the root it came with, and the anchor contract must accept that
-// root. The rules are those of MyPIVXWallet (scripts/utils.pins.js) and of pins-core, the circuit's
-// library; the hashing must match pins_core::hash_leaf and hash_node byte for byte.
+// name's Merkle proof must fold to the root it came with, and that root must be the one the anchor
+// contract holds now. The proof's rules are those of MyPIVXWallet (scripts/utils.pins.js) and of
+// pins-core, the circuit's library; the hashing must match pins_core::hash_leaf and hash_node byte
+// for byte.
 //
 // Nothing here trusts the indexer: a proof that folds is only worth something because the root it
 // folds to is one the contract vouches for, and the contract is read from several public endpoints
-// that must agree (ANCHOR.minAgree), pinned to one block.
+// that must agree (ANCHOR.minAgree), pinned to one block. The contract vouches for every root it
+// still holds, the earlier ones too, so a name is only "verified" by the one it holds now: a proof
+// for an earlier root shows the name as it was then, which an indexer could pass off as now.
 
 import { ANCHOR, COIN, FETCH_TIMEOUT_MS, ZONES } from './config.js';
 import { bech32 } from './vendor/bech32.js';
@@ -19,6 +22,7 @@ const MAX_PROOF_DEPTH = 128;
 /** Decoded payload of a Sapling address: an 11-byte diversifier and a 32-byte pk_d. */
 const SAPLING_PAYLOAD_LEN = 43;
 
+const HEX64 = /^[0-9a-f]{64}$/;
 const encoder = new TextEncoder();
 
 async function sha256(bytes) {
@@ -223,24 +227,33 @@ export async function pinnedBlock() {
 
 /**
  * One eth_call of the anchor contract at `block`, answered once ANCHOR.minAgree endpoints gave the
- * same word. Endpoints are asked one after another, and a failing one is passed over; a successful
- * answer is never a reason to ask on (a zero word is a real `false`).
+ * same answer. Endpoints are asked in rounds, those of a round at once: first as many as must agree,
+ * then as many more as could still make up the quorum with the answer most of them gave. So when
+ * they agree, no more are asked than must be, and a failing or disagreeing one costs one more call;
+ * a successful answer is never a reason to ask on by itself (a zero word is a real `false`).
  */
 async function contractCall(data, block) {
     const list = endpoints();
     const params = [{ to: ANCHOR.contract, data }, '0x' + block.toString(16)];
     const seen = new Map();
     let lastError = null;
-    for (const url of list) {
-        try {
-            const word = (await rpc(url, 'eth_call', params)).toLowerCase();
-            const count = (seen.get(word) || 0) + 1;
-            seen.set(word, count);
+    let next = 0;
+    while (next < list.length) {
+        const best = Math.max(0, ...seen.values());
+        const round = list.slice(next, next + ANCHOR.minAgree - best);
+        next += round.length;
+        await Promise.all(round.map(async (url) => {
+            try {
+                const word = (await rpc(url, 'eth_call', params)).toLowerCase();
+                seen.set(word, (seen.get(word) || 0) + 1);
+            } catch (e) {
+                lastError = e;
+            }
+        }));
+        for (const [word, count] of seen) {
             if (count >= ANCHOR.minAgree) {
                 return word;
             }
-        } catch (e) {
-            lastError = e;
         }
     }
     if (seen.size > 1) {
@@ -262,9 +275,14 @@ export async function anchoredRoot(block) {
  * Whether the contract accepted `root` and still stands by it (isRootValid(bytes32)), at a pinned
  * block. Its answer is an ABI bool; anything else means the configured address is not the anchor
  * contract, which is refused rather than read as "valid".
+ *
+ * @param {string} root 64 hex digits; anything else is a TypeError, never sent
  */
 export async function isRootValid(root, block) {
-    const word = await contractCall('0x30ef41b4' + root.padStart(64, '0'), block);
+    if (typeof root !== 'string' || !HEX64.test(root)) {
+        throw new TypeError('a root is 64 hex digits');
+    }
+    const word = await contractCall('0x30ef41b4' + root, block);
     if (!/^0x[0-9a-f]{64}$/.test(word) || BigInt(word) > 1n) {
         throw new QuorumError('isRootValid() answered no bool', false);
     }
@@ -272,12 +290,43 @@ export async function isRootValid(root, block) {
 }
 
 /**
- * The whole check of a resolve answer: 'verified' (the proof folds to its root, and the contract
- * accepts that root), 'mismatch' (the proof does not fold to it), 'unanchored' (the contract does
- * not accept the root, asked twice a few seconds apart, as an indexer can be a block ahead of the
- * endpoints right after an anchoring), or 'unchecked' (the endpoints could not be read).
+ * Whether the contract stands by `root`, as isRootValid(), and the height of the PIVX block its
+ * checkpoint covers, as the contract recorded it (verifyRootValidity(bytes32) -> (bool, uint32)),
+ * at a pinned block. An invalid root has no height (0). Its answer is two ABI words, a bool and a
+ * uint32; anything else is refused, as for isRootValid().
  *
- * @returns {Promise<{state: string, root: string, block?: number, reason?: string}>}
+ * @param {string} root 64 hex digits; anything else is a TypeError, never sent
+ * @returns {Promise<{valid: boolean, height: number}>}
+ */
+export async function rootValidity(root, block) {
+    if (typeof root !== 'string' || !HEX64.test(root)) {
+        throw new TypeError('a root is 64 hex digits');
+    }
+    const answer = await contractCall('0xc7179944' + root, block);
+    const flag = /^0x[0-9a-f]{128}$/.test(answer) ? BigInt('0x' + answer.slice(2, 66)) : null;
+    const height = flag === null ? null : BigInt('0x' + answer.slice(66));
+    if (flag === null || flag > 1n || height > 0xffffffffn || (flag === 0n && height !== 0n)) {
+        throw new QuorumError('verifyRootValidity() answered no (bool, uint32)', false);
+    }
+    return { valid: flag === 1n, height: Number(height) };
+}
+
+/**
+ * The whole check of a resolve answer:
+ * - 'verified': the proof folds to its root, and that root is the one the contract holds now
+ *   (currentRoot()): the name as of the last checkpoint;
+ * - 'earlier': the proof folds to a root the contract still stands by, but it has anchored a newer
+ *   one since: the name as it was at an earlier checkpoint, which may have changed after it (an
+ *   indexer that has not caught up yet, for a while after each anchoring; or one that holds a newer
+ *   state back);
+ * - 'mismatch': the proof does not fold to its root;
+ * - 'unanchored': the contract does not stand by the root, asked twice a few seconds apart, as an
+ *   indexer can be a block ahead of the endpoints right after an anchoring;
+ * - 'unchecked': the endpoints could not be read.
+ * `height` is the PIVX block the root's checkpoint covers, as the contract recorded it, and `block`
+ * the EVM block every read was pinned to.
+ *
+ * @returns {Promise<{state: string, root: string, block?: number, height?: number, reason?: string}>}
  */
 export async function verifyName(answer, name) {
     const root = typeof answer?.smt_root === 'string' ? answer.smt_root : '';
@@ -285,13 +334,17 @@ export async function verifyName(answer, name) {
         return { state: 'mismatch', root };
     }
     try {
-        let block = await pinnedBlock();
-        if (await isRootValid(root, block)) {
-            return { state: 'verified', root, block };
+        for (let attempt = 1; ; attempt++) {
+            const block = await pinnedBlock();
+            const [{ valid, height }, current] = await Promise.all([rootValidity(root, block), anchoredRoot(block)]);
+            if (valid) {
+                return { state: root === current ? 'verified' : 'earlier', root, block, height };
+            }
+            if (attempt === 2) {
+                return { state: 'unanchored', root, block };
+            }
+            await new Promise((resolve) => setTimeout(resolve, 5000));
         }
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        block = await pinnedBlock();
-        return (await isRootValid(root, block)) ? { state: 'verified', root, block } : { state: 'unanchored', root, block };
     } catch (e) {
         return { state: 'unchecked', root, reason: e.message };
     }

@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { ANCHOR } from '../js/config.js';
 import { bech32 } from '../js/vendor/bech32.js';
 import {
-    anchoredRoot, isAddress, isName, isRootValid, pinnedBlock, QuorumError, verifyName, verifyProof,
+    anchoredRoot, isAddress, isName, isRootValid, pinnedBlock, QuorumError, rootValidity, verifyName, verifyProof,
 } from '../js/verify.js';
 
 /**
@@ -270,6 +270,51 @@ describe('the anchor contract through the endpoints', () => {
         }
     });
 
+    it('asks as many endpoints at once as must agree, and one more for each that fails', async () => {
+        let inFlight = 0;
+        let most = 0;
+        const calls = fakeEndpoints(async (url) => {
+            inFlight++;
+            most = Math.max(most, inFlight);
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            inFlight--;
+            if (url === ANCHOR.rpcs[0]) {
+                throw new Error('down');
+            }
+            return word(1);
+        });
+        assert.equal(await isRootValid(ROOT, 7), true);
+        assert.equal(most, ANCHOR.minAgree);
+        assert.equal(calls.length, ANCHOR.minAgree + 1);
+    });
+
+    it('refuses a malformed root without asking', async () => {
+        const calls = fakeEndpoints(() => word(1));
+        for (const bad of [ROOT.toUpperCase(), ROOT.slice(1), ROOT + '00', 'zz'.repeat(32), null]) {
+            await assert.rejects(isRootValid(bad, 7), TypeError);
+            await assert.rejects(rootValidity(bad, 7), TypeError);
+        }
+        assert.equal(calls.length, 0);
+    });
+
+    it('reads verifyRootValidity() as a bool and the height of the root\'s checkpoint', async () => {
+        const calls = fakeEndpoints(() => word(1) + word(5679998).slice(2));
+        assert.deepEqual(await rootValidity(ROOT, 9), { valid: true, height: 5679998 });
+        assert.equal(calls[0].params[0].data, '0xc7179944' + ROOT);
+        mock.restoreAll();
+        fakeEndpoints(() => word(0) + word(0).slice(2));
+        assert.deepEqual(await rootValidity(ROOT, 9), { valid: false, height: 0 });
+    });
+
+    it('refuses a verifyRootValidity() answer that is not (bool, uint32)', async () => {
+        for (const w of [word(2) + word(1).slice(2), word(0) + word(5).slice(2), word(1) + word(2n ** 32n).slice(2), word(1),
+            word(1) + word(1).slice(2) + '00']) {
+            fakeEndpoints(() => w);
+            await assert.rejects(rootValidity(ROOT, 9), (e) => e instanceof QuorumError && e.transient === false, w);
+            mock.restoreAll();
+        }
+    });
+
     it('calls it transient when too few endpoints answer', async () => {
         fakeEndpoints(() => {
             throw new Error('down');
@@ -311,12 +356,29 @@ describe('verifyName', () => {
         return result;
     }
 
-    const answerWith = (block, valid) => fakeEndpoints((url, method) =>
-        (method === 'eth_blockNumber' ? '0x' + block.toString(16) : word(valid() ? 1 : 0)));
+    /**
+     * The chain at EVM block `block`: currentRoot() answers `current`, and verifyRootValidity() of
+     * ROOT says valid (with the PIVX block 5679998) as long as `valid()` says so.
+     */
+    const answerWith = (block, valid, current = ROOT) => fakeEndpoints((url, method, params) => {
+        if (method === 'eth_blockNumber') {
+            return '0x' + block.toString(16);
+        }
+        if (params[0].data === '0xfdab463d') {
+            return '0x' + current;
+        }
+        return valid() ? word(1) + word(5679998).slice(2) : word(0) + word(0).slice(2);
+    });
 
-    it('says verified when the proof folds and the contract accepts its root', async () => {
+    it('says verified when the proof folds to the root the contract holds now', async () => {
         answerWith(500, () => true);
-        assert.deepEqual(await verifyName(LIVE, NAME), { state: 'verified', root: ROOT, block: 500 });
+        assert.deepEqual(await verifyName(LIVE, NAME), { state: 'verified', root: ROOT, block: 500, height: 5679998 });
+    });
+
+    it('says earlier, not verified, when the contract stands by the root but holds a newer one', async () => {
+        // The name as it was at that checkpoint: an indexer could serve it after the name changed.
+        answerWith(500, () => true, flip(ROOT));
+        assert.deepEqual(await verifyName(LIVE, NAME), { state: 'earlier', root: ROOT, block: 500, height: 5679998 });
     });
 
     it('says mismatch without asking the chain when the proof does not fold', async () => {

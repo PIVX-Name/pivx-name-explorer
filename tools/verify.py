@@ -10,8 +10,9 @@ when the two differ.
 For every file of the site in this checkout, it downloads the same file from the site and
 compares the SHA-256 hashes: the language files also at the address the explorer fetches them
 from (?v=<version>), and index.html also at a few of the explorer's page addresses (/status,
-/name/..., which the server answers with index.html). It sends only GET requests, only to that
-one site, and uploads nothing. Needs Python 3.8 or newer and nothing else.
+/name/..., which the server answers with index.html). Every file of the checkout that is not part
+of the site (and git's own) must answer 404. It sends only GET requests, only to that one site, and
+uploads nothing. Needs Python 3.8 or newer and nothing else.
 
 Exit code 0 when every file matches, 1 otherwise.
 """
@@ -38,6 +39,10 @@ NOT_SERVED_FILES = {
 }
 NOT_SERVED_DIRS = ('.github/', 'tools/', 'scripts/', 'node_modules/', 'resources/')
 
+# Not in the checkout's file list, but there on a server whose root is a git checkout, or where
+# `npm ci` was run: they must answer 404 as well.
+NOT_SERVED_EXTRA = ('.git/HEAD', '.git/config', 'node_modules/.package-lock.json')
+
 # Page addresses the server answers with index.html (the explorer routes them in the page).
 PAGE_ROUTES = ('', 'status', 'name/satoshi.pivx', 'block/1', 'no/such/page')
 
@@ -50,7 +55,12 @@ HEADERS = {
 }
 
 
-def site_files():
+def not_served(rel):
+    return (rel in NOT_SERVED_FILES or rel.startswith(NOT_SERVED_DIRS)
+            or os.path.basename(rel).startswith('.'))
+
+
+def checkout_files():
     # In a git checkout: the files git knows of or would add, so nothing .gitignore excludes.
     # Elsewhere (an unpacked archive, say): every file that isn't hidden.
     try:
@@ -62,9 +72,16 @@ def site_files():
         for dp, dn, fn in os.walk(ROOT):
             dn[:] = [d for d in dn if not d.startswith('.') and d != 'node_modules']
             files += [os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, '/') for f in fn]
-    return sorted(f for f in files
-                  if f not in NOT_SERVED_FILES and not f.startswith(NOT_SERVED_DIRS)
-                  and not os.path.basename(f).startswith('.'))
+    return sorted(files)
+
+
+def site_files():
+    return [f for f in checkout_files() if not not_served(f)]
+
+
+def hidden_files():
+    """The files the site must answer 404 for: the checkout's that are not part of it, and more."""
+    return sorted(set(f for f in checkout_files() if not_served(f)) | set(NOT_SERVED_EXTRA))
 
 
 def sha256_file(rel):
@@ -115,8 +132,10 @@ def main():
     checks += [('/' + route, 'index.html') for route in PAGE_ROUTES]
 
     expected = {rel: sha256_file(rel) for _, rel in checks}
+    hidden = hidden_files()
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         answers = list(pool.map(lambda c: fetch(site + c[0]), checks))
+        hidden_answers = list(pool.map(lambda rel: fetch(site + '/' + rel), hidden))
 
     problems = []
     for (address, rel), (status, body) in zip(checks, answers):
@@ -125,14 +144,17 @@ def main():
         elif hashlib.sha256(body).hexdigest() != expected[rel]:
             problems.append(f'  DIFFERENT   {address}  (not the same as {rel})')
 
-    # The test stand-in is for a local copy only: the site's server answers 404 for it
-    # (resources/nginx/explorer.conf).
-    status, _ = fetch(site + '/js/dev-mock.js')
-    if status == 200:
-        problems.append('  SERVED      /js/dev-mock.js  (the server should answer 404 for it)')
+    # Not part of the site (the test stand-in js/dev-mock.js among them, which is for a local copy
+    # only): the server answers 404 for them (resources/nginx/explorer.conf). An answer that is no
+    # answer at all is reported too, as it says nothing either way.
+    for rel, (status, _) in zip(hidden, hidden_answers):
+        if status == 200:
+            problems.append(f'  SERVED      /{rel}  (the server should answer 404 for it)')
+        elif status != 404:
+            problems.append(f'  NOT 404     /{rel}  ({status})')
 
     files = len(set(rel for _, rel in checks))
-    print(f'\nChecked {len(checks)} addresses for {files} files.')
+    print(f'\nChecked {len(checks)} addresses for {files} files, and {len(hidden)} that must not be served.')
     if problems:
         print(f'{len(problems)} problem(s):')
         print('\n'.join(problems))

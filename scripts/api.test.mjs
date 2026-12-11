@@ -8,7 +8,7 @@
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { INDEXERS } from '../js/config.js';
+import { FETCH_TIMEOUT_MS, INDEXERS } from '../js/config.js';
 
 // js/api.js reads window.location for the site's own indexer; no localStorage, so the visitor's
 // pick lives in memory (see store in js/util.js).
@@ -28,7 +28,7 @@ function fakeIndexer(answer) {
 const reply = (status, body) => ({
     ok: status >= 200 && status < 300,
     status,
-    json: async () => (typeof body === 'string' ? JSON.parse(body) : body),
+    text: async () => (typeof body === 'string' ? body : JSON.stringify(body)),
 });
 
 describe('which indexer', () => {
@@ -112,6 +112,77 @@ describe('call', () => {
 
     it('does not take a not-found from anyone but the indexer', () => {
         assert.equal(new api.ApiError('Domain not found', false).notFound, false);
+    });
+
+    it('keeps a price past 2^53 exact, as a string', async () => {
+        // As PHP's json_encode() writes them: numbers. 2^53 + 1 and 2^64 - 1 are no doubles.
+        fakeIndexer(() => reply(200, '{"response":[{"price":18446744073709551615,"prev_price": 9007199254740993 ,' +
+            '"nonce":1786604913,"domain_block_id":5679998,"domain_name":"a.pivx"},{"price":0,"prev_price":null}]}'));
+        const rows = await api.call('/x', undefined, 'https://i.example');
+        assert.deepEqual(rows, [{ price: '18446744073709551615', prev_price: '9007199254740993', nonce: 1786604913,
+            domain_block_id: 5679998, domain_name: 'a.pivx' }, { price: 0, prev_price: null }]);
+    });
+
+    it('leaves the rest of an answer as JSON.parse() reads it', () => {
+        for (const text of ['{"text":"\\"price\\":12345678901234567890"}', '{"price":12345678901234567.5}',
+            '{"price":-12345678901234567890}', '{"count":12345678901234567890}']) {
+            assert.deepEqual(api.parseAnswer(text), JSON.parse(text), text);
+        }
+    });
+
+    it('times out an answer whose body stalls', async () => {
+        mock.timers.enable({ apis: ['setTimeout'] });
+        try {
+            fakeIndexer((url, init) => ({
+                ok: true,
+                status: 200,
+                text: () => new Promise((resolve, reject) => init.signal.addEventListener('abort', () =>
+                    reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))),
+            }));
+            const pending = api.call('/x', undefined, 'https://i.example');
+            await new Promise((resolve) => setImmediate(resolve));
+            mock.timers.tick(FETCH_TIMEOUT_MS);
+            await assert.rejects(pending, (e) => e instanceof api.ApiError && e.message === 'timeout');
+        } finally {
+            mock.timers.reset();
+        }
+    });
+});
+
+describe('rowsSince', () => {
+    const r = (block, name = 'a.pivx') => ({ domain_block_id: block, nonce: 1, domain_name: name });
+    /** The activity newest first, `size` rows a page, read from a cursor as the indexer does. */
+    const pages = (all, size, log = []) => async (cursor) => {
+        log.push(cursor);
+        const from = cursor === null ? 0 : all.findIndex((x) => api.rowKey(x) === api.rowKey({
+            domain_block_id: cursor.block, nonce: cursor.nonce, domain_name: cursor.name })) + 1;
+        return all.slice(from, from + size);
+    };
+
+    it('gives the rows newer than the list, from the newest page', async () => {
+        const list = [r(10), r(9), r(8)];
+        const all = [r(12), r(11), ...list];
+        assert.deepEqual(await api.rowsSince(list, pages(all, 3), 3, 4), [r(12), r(11)]);
+    });
+
+    it('reads on past a page of nothing but new rows, so that none is skipped', async () => {
+        const list = [r(10), r(9)];
+        const fresh = [r(17), r(16), r(15), r(14), r(13), r(12), r(11)];
+        const log = [];
+        assert.deepEqual(await api.rowsSince(list, pages([...fresh, ...list], 3, log), 3, 4), fresh);
+        assert.equal(log.length, 3);
+        assert.deepEqual(log[1], { block: 15, nonce: 1, name: 'a.pivx' });
+    });
+
+    it('gives nothing when nothing came, and null when too many came to merge', async () => {
+        const list = [r(10), r(9)];
+        assert.deepEqual(await api.rowsSince(list, pages(list, 3), 3, 4), []);
+        const many = Array.from({ length: 20 }, (_, i) => r(100 - i));
+        assert.equal(await api.rowsSince(list, pages([...many, ...list], 3), 3, 4), null);
+    });
+
+    it('stops at the end of the activity', async () => {
+        assert.deepEqual(await api.rowsSince([r(1)], pages([r(3), r(2)], 3), 3, 4), [r(3), r(2)]);
     });
 });
 

@@ -1,6 +1,6 @@
 // The pieces of the pages (js/ui.js) built from the indexer's values: whatever an indexer sends, it
 // reaches the page as text, never as markup. A visitor may read any indexer, so its answers are
-// not trusted to be well-formed.
+// not trusted to be well-formed. And what an activity row shows of a change.
 //
 //   node --test scripts/
 
@@ -30,15 +30,16 @@ const row = (changes = {}) => ({
     prev_owner_pubkey: '12'.repeat(32), prev_target_address: 'ps1x', prev_price: 0, ...changes,
 });
 
-describe('values from the indexer stay text', () => {
-    before(async () => {
-        mock.method(globalThis, 'fetch', async (url) => {
-            const code = /\/lang\/([a-z]{2})\.json/.exec(url)[1];
-            return { ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(LANG_DIR, `${code}.json`), 'utf8')) };
-        });
-        await i18n.setLanguage('en');
+// The English texts, for every test of the file.
+before(async () => {
+    mock.method(globalThis, 'fetch', async (url) => {
+        const code = /\/lang\/([a-z]{2})\.json/.exec(url)[1];
+        return { ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(LANG_DIR, `${code}.json`), 'utf8')) };
     });
+    await i18n.setLanguage('en');
+});
 
+describe('values from the indexer stay text', () => {
     it('in a block link', () => {
         const html = ui.blockLink(EVIL);
         assertInert(html);
@@ -72,5 +73,33 @@ describe('values from the indexer stay text', () => {
     it('in an external link', () => {
         assert.equal(ui.externalUrl('https://example.org/tx/{id}', EVIL),
             'https://example.org/tx/' + encodeURIComponent(EVIL));
+    });
+});
+
+describe('activity rows', () => {
+    const A = 'ps1' + 'a'.repeat(20);
+    const B = 'ps1' + 'b'.repeat(20);
+    /** How many links to `path` `html` holds. */
+    const links = (html, path) => html.split(`href="${path}"`).length - 1;
+
+    it('show where a BUY took the name: its owner and its destination, as the buyer sets both', () => {
+        const { table, cards } = ui.activityRows([row({ op: 'BUY', prev_target_address: A, target_address: B })]);
+        for (const html of [table, cards]) {
+            assert.equal(links(html, '/address/' + A), 1, 'the destination before');
+            assert.equal(links(html, '/address/' + B), 1, 'the destination after');
+            assert.equal(links(html, '/owner/' + '12'.repeat(32)), 1, 'the owner before');
+            assert.equal(links(html, '/owner/' + 'ef'.repeat(32)), 1, 'the owner after');
+        }
+    });
+
+    it('show a value that did not change once', () => {
+        for (const op of ['REG', 'UPD', 'CHG', 'LST', 'ULT', 'BUY']) {
+            const { table, cards } = ui.activityRows([row({ op, prev_owner_pubkey: op === 'REG' ? null : 'ef'.repeat(32),
+                prev_target_address: op === 'REG' ? null : A, target_address: A })]);
+            for (const html of [table, cards]) {
+                assert.equal(links(html, '/address/' + A), 1, op);
+                assert.equal(links(html, '/owner/' + 'ef'.repeat(32)), 1, op);
+            }
+        }
     });
 });

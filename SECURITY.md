@@ -13,8 +13,8 @@ and the website at https://pivx.name are separate projects with their own code.
 
 Of particular interest:
 
-- a page that says **Verified on-chain** for a name whose proof does not fold to a root the anchor
-  contract accepts (see `js/verify.js`);
+- a page that says **Verified on-chain** for a name whose proof does not fold to the root the
+  anchor contract holds now (see `js/verify.js`);
 - anything an indexer's answer can make the page run, or show as something it is not (every value
   is escaped before it reaches the page, and the Content-Security-Policy allows no inline script).
 

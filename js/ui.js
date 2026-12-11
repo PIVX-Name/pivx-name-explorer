@@ -1,6 +1,7 @@
 // The pieces the pages are built of, as HTML strings. Every value from the indexer goes through
 // escapeHtml() (or t()/tHtml() escaping it) on its way in.
 
+import { rowKey } from './api.js';
 import { COIN } from './config.js';
 import { currentLanguage, t, tHtml } from './i18n.js';
 import { escapeHtml, formatDate, formatInt, formatPiv, shorten, timeAgo } from './util.js';
@@ -126,22 +127,19 @@ function priceCell(row) {
     return '';
 }
 
-export function rowKey(row) {
-    return `${row.domain_block_id}|${row.nonce}|${row.domain_name}`;
-}
-
 /**
  * Changes of names as a table on wide screens and as cards on narrow ones: block, block hash,
- * operation, name, owner and destination (from what to what, for the changes that move them), and
- * when.
+ * operation, name, owner and destination (from what to what, for the changes that move them: a CHG
+ * the owner, an UPD the destination, a BUY both, as the buyer sets its own address), and when.
  *
  * @param {object[]} rows /v1.0/activity rows
  * @param {{hideName?: boolean, fresh?: Set<string>}} options `fresh`: the keys of rows to highlight
  */
 export function activityRows(rows, { hideName = false, fresh = new Set() } = {}) {
     const table = rows.map((r) => {
-        const owner = r.op === 'CHG' || r.op === 'BUY' ? changed(r.prev_owner_pubkey, r.owner_pubkey, ownerCell, true) : ownerCell(r.owner_pubkey);
-        const target = r.op === 'UPD' ? changed(r.prev_target_address, r.target_address, addressCell, true) : addressCell(r.target_address);
+        // Whatever the operation: changed() shows a value that stayed the same once.
+        const owner = changed(r.prev_owner_pubkey, r.owner_pubkey, ownerCell, true);
+        const target = changed(r.prev_target_address, r.target_address, addressCell, true);
         const price = priceCell(r);
         return `<tr class="activity-row ${fresh.has(rowKey(r)) ? 'row-fresh' : ''}">
             <td>${blockLink(r.domain_block_id)}</td>
@@ -162,8 +160,8 @@ export function activityRows(rows, { hideName = false, fresh = new Set() } = {})
             ${priceCell(r) ? `<div>${priceCell(r)}</div>` : ''}
             <dl class="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1.5 text-sm items-center">
                 <dt class="text-white/50">${escapeHtml(t('col.block'))}</dt><dd class="flex flex-wrap items-center gap-2">${blockLink(r.domain_block_id)}${r.domain_block_hash ? chip(r.domain_block_hash, { href: '/block/' + r.domain_block_hash, keep: 6 }) : ''}</dd>
-                <dt class="text-white/50">${escapeHtml(t('col.owner'))}</dt><dd>${r.op === 'CHG' || r.op === 'BUY' ? changed(r.prev_owner_pubkey, r.owner_pubkey, ownerChip) : ownerChip(r.owner_pubkey)}</dd>
-                <dt class="text-white/50">${escapeHtml(t('col.destination'))}</dt><dd>${r.op === 'UPD' ? changed(r.prev_target_address, r.target_address, addressChip) : addressChip(r.target_address)}</dd>
+                <dt class="text-white/50">${escapeHtml(t('col.owner'))}</dt><dd>${changed(r.prev_owner_pubkey, r.owner_pubkey, ownerChip)}</dd>
+                <dt class="text-white/50">${escapeHtml(t('col.destination'))}</dt><dd>${changed(r.prev_target_address, r.target_address, addressChip)}</dd>
             </dl>
         </div>`).join('');
     return { table, cards };

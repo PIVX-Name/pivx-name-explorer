@@ -2,6 +2,16 @@
   "site": {
     "title": "Trình khám phá PIVX Name"
   },
+  "seo": {
+    "home": "Khám phá sổ đăng ký PIVX Name: mọi tên, khóa chủ sở hữu, địa chỉ đích và từng thay đổi, theo từng khối, với bằng chứng của mỗi tên được kiểm tra trên chuỗi.",
+    "name": "{name} trong sổ đăng ký PIVX Name: khóa chủ sở hữu, địa chỉ mà nó trỏ đến, giá khi được rao bán và mọi thay đổi của nó, với bằng chứng được kiểm tra trên chuỗi.",
+    "owner": "Khóa chủ sở hữu {key}: các tên mà khóa này nắm giữ trong sổ đăng ký PIVX Name và mọi thay đổi của chúng.",
+    "address": "Địa chỉ {address}: các tên trong sổ đăng ký PIVX Name trỏ đến địa chỉ này và mọi thay đổi của chúng.",
+    "block": "Khối {block}: các thay đổi tên của sổ đăng ký PIVX Name được thực hiện trong khối này.",
+    "tx": "Giao dịch {tx}: thay đổi mà nó đã thực hiện trong sổ đăng ký PIVX Name, trước và sau.",
+    "search": "Tìm kiếm trong sổ đăng ký PIVX Name theo tên, khóa chủ sở hữu, địa chỉ, khối hoặc giao dịch.",
+    "status": "Bộ lập chỉ mục PIVX Name mà trình khám phá này đọc: trạng thái đồng bộ, các điểm kiểm tra và gốc hiện đang được neo trên {chain}."
+  },
   "header": {
     "explorer": "Khám phá"
   },

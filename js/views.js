@@ -9,6 +9,7 @@ import {
     activityFrame, activityRows, blockLink, chip, emptyState, errorState, errorText, externalUrl, field, ICONS,
     nameLink, OPS, opBadge, pageHead, sectionTitle, spinner, timeCell,
 } from './ui.js';
+import { setIndexed, setPageMeta, shortValue } from './seo.js';
 import { escapeHtml, formatDate, formatInt, formatPiv, store } from './util.js';
 import { anchoredRoot, isAddress, isName, isRootValid, pinnedBlock, verifyName } from './verify.js';
 
@@ -19,10 +20,6 @@ const SEARCH_TEXT = /^[a-z0-9.-]{1,128}$/;
 // The most pages a live list reads to catch up with the changes since its last look (see
 // api.rowsSince()); past that it is read again from the top.
 const REFRESH_MAX_PAGES = 4;
-
-function setTitle(subject) {
-    document.title = subject ? `${subject} · ${t('site.title')}` : t('site.title');
-}
 
 /**
  * An activity list on the page: its first page read at once, the next ones by its button, from the
@@ -229,7 +226,7 @@ function syncState(info) {
 }
 
 export async function homeView(view, params, ctx) {
-    setTitle(null);
+    setPageMeta({ description: t('seo.home'), path: '/' });
     let filter = savedFilter();
     view.innerHTML = `
         <section class="text-center pt-6 sm:pt-12 pb-10">
@@ -347,7 +344,7 @@ function verifyBox(state, answer, result = {}) {
 
 export async function nameView(view, { value }, ctx) {
     const name = value.toLowerCase();
-    setTitle(name);
+    setPageMeta({ subject: name, description: t('seo.name', { name }), path: '/name/' + encodeURIComponent(name), index: isName(name) });
     if (!isName(name)) {
         view.innerHTML = pageHead('kind.name', ICONS.tag, escapeHtml(name)) + emptyState(escapeHtml(t('name.invalid')));
         return;
@@ -366,6 +363,7 @@ export async function nameView(view, { value }, ctx) {
         if (!ctx.alive()) {
             return;
         }
+        setIndexed(false);
         if (e instanceof api.ApiError && e.notFound) {
             view.querySelector('#nameStatus').innerHTML = `<span class="pill pill-muted">${escapeHtml(t('name.not_registered'))}</span>`;
             stateEl.className = 'mb-12';
@@ -459,8 +457,13 @@ function holderView(kind) {
     return async (view, { value }, ctx) => {
         const v = value.toLowerCase();
         const isOwner = kind === 'owner';
-        setTitle(isOwner ? t('kind.owner') + ' ' + v.slice(0, 8) : t('kind.address') + ' ' + v.slice(0, 10));
         const valid = isOwner ? HEX64.test(v) : isAddress(v);
+        setPageMeta({
+            subject: isOwner ? t('kind.owner') + ' ' + v.slice(0, 8) : t('kind.address') + ' ' + v.slice(0, 10),
+            description: isOwner ? t('seo.owner', { key: shortValue(v, 16) }) : t('seo.address', { address: shortValue(v, 20) }),
+            path: `/${kind}/` + encodeURIComponent(v),
+            index: valid,
+        });
         const head = pageHead(isOwner ? 'kind.owner' : 'kind.address', isOwner ? ICONS.key : ICONS.wallet,
             chip(v, { full: true, className: 'chip-lg' }),
             escapeHtml(t(isOwner ? 'owner.subtitle' : 'address.subtitle')));
@@ -486,15 +489,20 @@ export async function blockView(view, { value }, ctx) {
     const v = value.toLowerCase();
     const byHeight = /^\d{1,10}$/.test(v) && Number(v) <= 0xffffffff;
     if (!byHeight && !HEX64.test(v)) {
-        setTitle(t('kind.block'));
+        setPageMeta({ subject: t('kind.block'), description: t('seo.block', { block: shortValue(v, 16) }), path: '/block/' + encodeURIComponent(v), index: false });
         view.innerHTML = pageHead('kind.block', ICONS.cube, escapeHtml(v)) + emptyState(escapeHtml(t('block.invalid')));
         return;
     }
     const height = byHeight ? Number(v) : null;
-    setTitle(t('kind.block') + ' ' + (byHeight ? formatInt(height) : v.slice(0, 12)));
+    setPageMeta({
+        subject: t('kind.block') + ' ' + (byHeight ? formatInt(height) : v.slice(0, 12)),
+        description: t('seo.block', { block: byHeight ? formatInt(height) : shortValue(v, 16) }),
+        path: '/block/' + v,
+    });
+    // nofollow: most blocks change no name, and a crawler is not sent walking through all of them.
     const nav = byHeight ? `<div class="flex items-center gap-2">
-            ${height > 0 ? `<a href="/block/${height - 1}" data-link class="btn-glass text-xs">← ${escapeHtml(formatInt(height - 1))}</a>` : ''}
-            <a href="/block/${height + 1}" data-link class="btn-glass text-xs">${escapeHtml(formatInt(height + 1))} →</a></div>` : '';
+            ${height > 0 ? `<a href="/block/${height - 1}" data-link rel="nofollow" class="btn-glass text-xs">← ${escapeHtml(formatInt(height - 1))}</a>` : ''}
+            <a href="/block/${height + 1}" data-link rel="nofollow" class="btn-glass text-xs">${escapeHtml(formatInt(height + 1))} →</a></div>` : '';
     view.innerHTML = `${pageHead('kind.block', ICONS.cube, byHeight ? escapeHtml(formatInt(height)) : chip(v, { full: true, className: 'chip-lg' }),
         '<span id="blockSub"></span>')}
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -505,7 +513,19 @@ export async function blockView(view, { value }, ctx) {
     const sub = view.querySelector('#blockSub');
     let seen = false;
     mountActivity(view.querySelector('#blockActivity'), 'block', async (cursor) => {
-        const page = await api.activity('block', v, { count: PAGE_SIZE, cursor });
+        let page;
+        try {
+            page = await api.activity('block', v, { count: PAGE_SIZE, cursor });
+        } catch (e) {
+            if (cursor === null && ctx.alive()) {
+                setIndexed(false);
+            }
+            throw e;
+        }
+        // The first page again after a failed read (its retry) may make the page worth indexing.
+        if (cursor === null && ctx.alive()) {
+            setIndexed(page.length > 0);
+        }
         if (!seen && page.length && ctx.alive()) {
             seen = true;
             const first = page[0];
@@ -520,7 +540,12 @@ export async function blockView(view, { value }, ctx) {
 
 export async function txView(view, { value }, ctx) {
     const v = value.toLowerCase();
-    setTitle(t('kind.tx') + ' ' + v.slice(0, 12));
+    setPageMeta({
+        subject: t('kind.tx') + ' ' + v.slice(0, 12),
+        description: t('seo.tx', { tx: shortValue(v, 16) }),
+        path: '/tx/' + encodeURIComponent(v),
+        index: HEX64.test(v),
+    });
     const head = pageHead('kind.tx', ICONS.swap, chip(v, { full: true, className: 'chip-lg' }));
     if (!HEX64.test(v)) {
         view.innerHTML = head + emptyState(escapeHtml(t('tx.invalid')));
@@ -533,6 +558,7 @@ export async function txView(view, { value }, ctx) {
         rows = await api.activity('tx', v, {});
     } catch (e) {
         if (ctx.alive()) {
+            setIndexed(false);
             body.innerHTML = errorState(e);
             body.querySelector('[data-retry]')?.addEventListener('click', () => txView(view, { value }, ctx));
         }
@@ -543,6 +569,7 @@ export async function txView(view, { value }, ctx) {
     }
     const external = `<a class="ext-link" href="${escapeHtml(externalUrl(COIN.txUrl, v))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('common.view_on', { site: COIN.explorerName }))} ${ICONS.external}</a>`;
     if (rows.length === 0) {
+        setIndexed(false);
         body.innerHTML = emptyState(`<p>${escapeHtml(t('tx.none'))}</p><div class="mt-4">${external}</div>`);
         return;
     }
@@ -572,7 +599,7 @@ export async function txView(view, { value }, ctx) {
 
 export async function searchView(view, { value }, ctx) {
     const q = value.toLowerCase();
-    setTitle(t('search.title'));
+    setPageMeta({ subject: t('search.title'), description: t('seo.search'), path: '/search/' + encodeURIComponent(q), index: false });
     view.innerHTML = `${pageHead('search.title', ICONS.search, `“${escapeHtml(q)}”`)}
         <div class="max-w-3xl mb-8">${searchForm('pageSearch', false)}</div><div id="searchResults">${spinner()}</div>`;
     const form = view.querySelector('#pageSearch');
@@ -625,7 +652,7 @@ export async function searchView(view, { value }, ctx) {
 // --- status -----------------------------------------------------------------------------------
 
 export async function statusView(view, params, ctx) {
-    setTitle(t('status.title'));
+    setPageMeta({ subject: t('status.title'), description: t('seo.status', { chain: ANCHOR.chainName }), path: '/status' });
     const choices = api.indexerChoices();
     const current = api.indexerUrl();
     const options = choices.map((c) => `<option value="${escapeHtml(c.url)}" ${c.url === current ? 'selected' : ''}>${escapeHtml(c.name)} — ${escapeHtml(c.url)}</option>`).join('');
@@ -765,7 +792,7 @@ export async function statusView(view, params, ctx) {
 }
 
 export function notFoundView(view) {
-    setTitle(t('notfound.title'));
+    setPageMeta({ subject: t('notfound.title'), description: t('notfound.text'), path: window.location.pathname, index: false });
     view.innerHTML = `<div class="text-center py-20"><div class="text-7xl font-bold hero-title">404</div>
         <p class="mt-4 text-white/60">${escapeHtml(t('notfound.text'))}</p>
         <a href="/" data-link class="btn-primary mt-8">${escapeHtml(t('notfound.home'))}</a></div>`;

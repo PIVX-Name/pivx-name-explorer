@@ -2,6 +2,16 @@
   "site": {
     "title": "PIVX Name Kəşfiyyatçısı"
   },
+  "seo": {
+    "home": "PIVX Name reyestrini kəşf edin: hər ad, sahib açarı, təyinat ünvanı və hər dəyişiklik, blok-blok; hər adın sübutu blokçeynə qarşı yoxlanılır.",
+    "name": "PIVX Name reyestrində {name}: onun sahib açarı, yönəldiyi ünvan, satışdadırsa qiyməti və hər dəyişikliyi; sübutu blokçeynə qarşı yoxlanılır.",
+    "owner": "Sahib açarı {key}: onun PIVX Name reyestrində saxladığı adlar və onların hər dəyişikliyi.",
+    "address": "Ünvan {address}: PIVX Name reyestrinin ona yönələn adları və onların hər dəyişikliyi.",
+    "block": "Blok {block}: PIVX Name reyestrinin adlarında bu blokda edilən dəyişikliklər.",
+    "tx": "Tranzaksiya {tx}: onun PIVX Name reyestrində etdiyi dəyişiklik, əvvəl və sonra.",
+    "search": "PIVX Name reyestrində ad, sahib açarı, ünvan, blok və ya tranzaksiya üzrə axtarış.",
+    "status": "Bu kəşfiyyatçının oxuduğu PIVX Name indeksatoru: onun sinxronizasiyası, nəzarət nöqtələri və hazırda {chain} üzərində lövbərlənmiş kök."
+  },
   "header": {
     "explorer": "Kəşfiyyatçı"
   },

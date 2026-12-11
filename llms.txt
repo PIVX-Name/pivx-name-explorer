@@ -1,0 +1,29 @@
+# PIVX Name Explorer
+
+> The explorer of the PIVX Name registry: every name, its owner key, the PIVX shielded address it points at, its price when it is for sale, and every change of it, block by block. On a name's page the browser checks the name's proof against the anchor contract on BNB Smart Chain itself, instead of taking the indexer's word for it.
+
+The explorer is a static site with no backend. It reads a PIVX Name indexer over its public API (`https://indexer.pivx.name` by default; a visitor can pick another one on the status page) and holds no keys, no database and no cookies.
+
+## Pages
+
+- `/`: the latest changes of names, filtered by operation, refreshed while the page is open.
+- `/name/<name>`: a name (for example `/name/alice.pivx`): its owner key, its address, its price when it is for sale, its history, and its proof check.
+- `/owner/<key>`: an owner key (64 hex characters, an Ed25519 public key): the names it holds and their changes.
+- `/address/<address>`: a PIVX Sapling shielded address (`ps1...`, 78 characters): the names that point at it and their changes.
+- `/block/<height or hash>`: the changes of names in a PIVX block.
+- `/tx/<txid>`: the change a PIVX transaction made, before and after.
+- `/search/<text>`: what a text matches: a name, an owner key, an address, a block or a transaction.
+- `/status`: the indexer's sync, its checkpoints, and the root the anchor contract holds now.
+
+## The proof check
+
+- **Verified on-chain**: the name's Merkle proof folds to the root the indexer gave, and that root is the one the anchor contract holds now (`currentRoot`), read from five public BNB Smart Chain endpoints, two of which must agree.
+- **Verified at an earlier checkpoint**: the proof folds to a root the contract accepted before; the name may have changed since.
+- Operations: `REG` (registered), `UPD` (address changed), `CHG` (owner changed), `LST` (listed for sale), `ULT` (removed from sale), `BUY` (bought).
+
+## Links
+
+- [PIVX Name](https://pivx.name/): register a name.
+- [Documentation](https://docs.pivx.name/)
+- [PIVX Name summary for language models](https://pivx.name/llms.txt)
+- [Source code of the explorer (GitHub)](https://github.com/PIVX-Name/pivx-name-explorer)

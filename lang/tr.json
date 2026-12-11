@@ -2,6 +2,16 @@
   "site": {
     "title": "PIVX Name Gezgini"
   },
+  "seo": {
+    "home": "PIVX Name kaydını keşfedin: her isim, sahip anahtarı, hedef adres ve her değişiklik, blok blok; her ismin kanıtı zincire karşı doğrulanır.",
+    "name": "PIVX Name kaydında {name}: sahip anahtarı, yönlendiği adres, satıştaysa fiyatı ve her değişikliği; kanıtı zincire karşı doğrulanır.",
+    "owner": "Sahip anahtarı {key}: PIVX Name kaydında tuttuğu isimler ve bunların her değişikliği.",
+    "address": "Adres {address}: PIVX Name kaydında ona yönlenen isimler ve bunların her değişikliği.",
+    "block": "Blok {block}: bu blokta yapılan PIVX Name kaydı isim değişiklikleri.",
+    "tx": "İşlem {tx}: PIVX Name kaydında yaptığı değişiklik, öncesi ve sonrası.",
+    "search": "PIVX Name kaydında isim, sahip anahtarı, adres, blok veya işleme göre arayın.",
+    "status": "Bu gezginin okuduğu PIVX Name dizinleyicisi: senkronizasyonu, kontrol noktaları ve şu anda {chain} üzerinde çapalanmış kök."
+  },
   "header": {
     "explorer": "Gezgin"
   },

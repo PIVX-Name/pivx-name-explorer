@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The explorer's fixed pages. A name, an owner key, an address, a block or a transaction has a
+     page of its own as well; search engines reach them by the links of the pages here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://explorer.pivx.name/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://explorer.pivx.name/status</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

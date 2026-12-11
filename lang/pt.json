@@ -2,6 +2,16 @@
   "site": {
     "title": "Explorador do PIVX Name"
   },
+  "seo": {
+    "home": "Explore o registro PIVX Name: cada nome, chave do proprietário, endereço de destino e alteração, bloco a bloco, com a prova de cada nome verificada contra a blockchain.",
+    "name": "{name} no registro PIVX Name: sua chave do proprietário, o endereço para o qual aponta, seu preço quando à venda e cada uma de suas alterações, com sua prova verificada contra a blockchain.",
+    "owner": "Chave do proprietário {key}: os nomes que ela detém no registro PIVX Name e cada uma de suas alterações.",
+    "address": "Endereço {address}: os nomes do registro PIVX Name que apontam para ele e cada uma de suas alterações.",
+    "block": "Bloco {block}: as alterações de nomes do registro PIVX Name feitas nele.",
+    "tx": "Transação {tx}: a alteração que ela fez no registro PIVX Name, antes e depois.",
+    "search": "Pesquise no registro PIVX Name por nome, chave do proprietário, endereço, bloco ou transação.",
+    "status": "O indexador PIVX Name que este explorador lê: sua sincronização, seus checkpoints e a raiz ancorada agora em {chain}."
+  },
   "header": {
     "explorer": "Explorador"
   },

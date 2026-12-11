@@ -3,6 +3,7 @@
 // links, copy buttons, the header search and the toasts.
 
 import { applyTranslations, currentLanguage, LANGUAGES, preferredLanguage, setLanguage, t } from './i18n.js';
+import { setIndexed } from './seo.js';
 import { copyText, escapeHtml } from './util.js';
 import { APP_VERSION } from './version.js';
 import {
@@ -93,6 +94,7 @@ async function render(scrollTop) {
     } catch (e) {
         console.error(e);
         if (mine === renderCount) {
+            setIndexed(false);
             view.innerHTML = `<div class="glass rounded-2xl p-8 text-center text-rose-200">${escapeHtml(t('error.page'))}</div>`;
         }
     }

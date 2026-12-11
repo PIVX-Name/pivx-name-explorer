@@ -112,9 +112,10 @@ requests (`Access-Control-Allow-Origin`), as the indexer's own nginx configurati
 
 | Path | What |
 |:---|:---|
-| `index.html` | The page: header, footer, and the place the views draw into |
+| `index.html` | The page: header, footer, and the place the views draw into; the home page's meta and social tags, and the JSON-LD |
 | `js/app.js` | Routing, shared handlers (copy, links, language) |
 | `js/views.js`, `js/ui.js` | The pages, and the pieces they are built of |
+| `js/seo.js` | Each page's title, description, canonical address and robots, in the visitor's language |
 | `js/api.js` | The indexer's API |
 | `js/verify.js` | The proof and the on-chain check |
 | `js/i18n.js`, `lang/` | Translations, 13 languages |
@@ -124,9 +125,12 @@ requests (`Access-Control-Allow-Origin`), as the indexer's own nginx configurati
 | `js/vendor/` | Third-party code, see `THIRD_PARTY_NOTICES.md` |
 | `css/style.css` | The explorer's own styles |
 | `css/tailwind.css` | Built from `css/tailwind.input.css` (see Development) |
+| `images/`, `favicon.ico` | The icons and the social card (`og-image.png`); the SVGs among them are sources |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest` | For crawlers, language models and an installed web app |
 | `tools/` | `verify.py` and `serve.py` |
 | `scripts/` | Tests and the version script |
 | `resources/nginx/` | The web server configuration |
+| `resources/images/` | The sources of the social card and of the icons that are not in `images/`, and `build.sh`, which renders every PNG and `favicon.ico` |
 
 ## Development
 
@@ -143,8 +147,13 @@ npm run build:css                # or watch:css; rebuild when classes change
   else still goes to the indexer.
 - **Tests:** `npm test` (Node.js 22 or newer) runs the tests in `scripts/`: the proof and the
   on-chain check against a real answer of the production indexer and stand-in endpoints, the
-  indexer calls, the helpers, the languages (same keys and placeholders as English) and the
-  vendored library. Nothing goes to the network.
+  indexer calls, the helpers, the languages (same keys and placeholders as English), the pages'
+  meta and what `index.html`, `sitemap.xml` and the manifest point at, and the vendored library.
+  Nothing goes to the network.
+- **Images:** the PNGs and `favicon.ico` are rendered from their SVG sources by
+  `bash resources/images/build.sh` (Chromium or Google Chrome for the social card, whose text is
+  set in the site's own Inter; Inkscape and ImageMagick for the icons). Run it after changing a
+  source, and commit what it renders.
 - **Release:** `npm run set-version X.Y.Z` (version.json, package.json, package-lock.json and
   `js/version.js`; it stops with nothing written if one is not found), rebuild the CSS if classes
   changed, commit, tag `vX.Y.Z`, push, deploy the tagged files, then run `python3 tools/verify.py`.
@@ -154,7 +163,9 @@ npm run build:css                # or watch:css; rebuild when classes change
 The explorer is written for PIVX Name, and works for a registry built the same way (the same
 indexer API, a proof checked against an anchor contract) with a copy that changes
 `js/config.js`, the texts in `lang/` that name the registry and its coin, `index.html`'s title,
-description and canonical address, and the logo in `images/`.
+description, canonical address, social tags, JSON-LD and indexer `preconnect`, `sitemap.xml`,
+`robots.txt`, `llms.txt` and `site.webmanifest`, and the logo and the social card (`images/` and
+`resources/images/`, then `resources/images/build.sh`).
 
 ## License
 

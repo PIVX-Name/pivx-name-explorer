@@ -2,6 +2,16 @@
   "site": {
     "title": "PIVX Name 浏览器"
   },
+  "seo": {
+    "home": "探索 PIVX Name 注册表：每个名称、所有者密钥、目标地址和每次变更，逐个区块呈现，并在链上验证每个名称的证明。",
+    "name": "PIVX Name 注册表中的 {name}：其所有者密钥、所指向的地址、出售时的价格以及每次变更，其证明已在链上验证。",
+    "owner": "所有者密钥 {key}：它在 PIVX Name 注册表中持有的名称，以及这些名称的每次变更。",
+    "address": "地址 {address}：PIVX Name 注册表中指向它的名称，以及这些名称的每次变更。",
+    "block": "区块 {block}：在该区块中执行的 PIVX Name 注册表名称变更。",
+    "tx": "交易 {tx}：它在 PIVX Name 注册表中所做的变更，变更前后。",
+    "search": "按名称、所有者密钥、地址、区块或交易搜索 PIVX Name 注册表。",
+    "status": "本浏览器读取的 PIVX Name 索引器：其同步状态、检查点，以及当前锚定在 {chain} 上的根。"
+  },
   "header": {
     "explorer": "浏览器"
   },

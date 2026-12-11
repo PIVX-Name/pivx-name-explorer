@@ -2,6 +2,16 @@
   "site": {
     "title": "PIVX Name Explorer"
   },
+  "seo": {
+    "home": "Explore the PIVX Name registry: every name, owner key, destination address and change, block by block, with each name's proof checked against the chain.",
+    "name": "{name} in the PIVX Name registry: its owner key, the address it points at, its price when for sale and every change of it, with its proof checked against the chain.",
+    "owner": "Owner key {key}: the names it holds in the PIVX Name registry, and every change of them.",
+    "address": "Address {address}: the names of the PIVX Name registry that point at it, and every change of them.",
+    "block": "Block {block}: the changes of names of the PIVX Name registry carried out in it.",
+    "tx": "Transaction {tx}: the change it made in the PIVX Name registry, before and after.",
+    "search": "Search the PIVX Name registry by name, owner key, address, block or transaction.",
+    "status": "The PIVX Name indexer this explorer reads: its sync, its checkpoints and the root anchored on {chain} now."
+  },
   "header": {
     "explorer": "Explorer"
   },

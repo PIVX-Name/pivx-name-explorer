@@ -1,6 +1,10 @@
 // The explorer's languages: lang/<code>.json each, English the fallback for any key a language
 // lacks. Text goes in through data-i18n (textContent), data-i18n-placeholder, data-i18n-title and
 // data-i18n-aria (aria-label); a view that builds its HTML calls t() itself.
+//
+// Arabic and Persian are written from right to left: setLanguage() turns the page round for them
+// (<html dir="rtl">; the styles use start and end, not left and right), and t()/tHtml() put each
+// value in them isolated, so that a name, a hash or a number keeps its own order in the sentence.
 
 import { escapeHtml, store } from './util.js';
 import { APP_VERSION } from './version.js';
@@ -8,9 +12,11 @@ import { APP_VERSION } from './version.js';
 export const LANGUAGES = [
     ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['pt', 'Português'], ['tr', 'Türkçe'],
     ['az', 'Azərbaycan'], ['ru', 'Русский'], ['be', 'Беларуская'], ['uk', 'Українська'],
-    ['vi', 'Tiếng Việt'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語'],
+    ['ar', 'العربية'], ['fa', 'فارسی'], ['vi', 'Tiếng Việt'], ['zh', '中文'], ['ko', '한국어'], ['ja', '日本語'],
 ];
 const CODES = LANGUAGES.map(([code]) => code);
+// The languages written from right to left.
+export const RTL_LANGUAGES = ['ar', 'fa'];
 const STORE_KEY = 'explorer.lang';
 
 let fallback = {};
@@ -56,6 +62,7 @@ export async function setLanguage(code, remember = false) {
     strings = code === 'en' ? fallback : await fetchStrings(code);
     lang = code;
     document.documentElement.lang = code;
+    document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
     if (remember) {
         store.set(STORE_KEY, code);
     }
@@ -63,6 +70,25 @@ export async function setLanguage(code, remember = false) {
 
 export function currentLanguage() {
     return lang;
+}
+
+/** Whether the current language is written from right to left. */
+export function isRtl() {
+    return RTL_LANGUAGES.includes(lang);
+}
+
+/**
+ * A value as it goes into a sentence: in a right-to-left language between the first-strong
+ * isolate (FSI) and its end (PDI). Left alone, "12345.pivx" would read "pivx.12345" there, and a
+ * value's punctuation would join the words around it.
+ */
+function isolated(value) {
+    return isRtl() ? '\u2068' + value + '\u2069' : value;
+}
+
+/** A text in quotation marks: the guillemets of Arabic and Persian, “ ” in the other languages. */
+export function quoted(text) {
+    return isRtl() ? '«' + text + '»' : '“' + text + '”';
 }
 
 function lookup(table, key) {
@@ -85,7 +111,7 @@ export function t(key, values = {}) {
     }
     for (const [name, value] of Object.entries(values)) {
         // A function, so that a `$&` in the value is put in as it stands.
-        text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), () => String(value));
+        text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), () => isolated(String(value)));
     }
     return text;
 }
@@ -98,7 +124,7 @@ export function tHtml(key, values = {}) {
     }
     let text = escapeHtml(t(key));
     for (const [name, value] of Object.entries(escaped)) {
-        text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), () => value);
+        text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), () => isolated(value));
     }
     return text;
 }

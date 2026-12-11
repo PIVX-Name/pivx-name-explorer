@@ -13,7 +13,7 @@ export const ICONS = {
     shield: '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
     alert: '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path stroke-width="2" stroke-linecap="round" d="M12 8v5M12 16.5v.5"/></svg>',
     question: '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path stroke-width="2" stroke-linecap="round" d="M9.8 9.5a2.3 2.3 0 114 1.6c-.8.6-1.8 1-1.8 2.2M12 16.5v.5"/></svg>',
-    arrow: '<svg class="w-3.5 h-3.5 flex-shrink-0 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    arrow: '<svg class="w-3.5 h-3.5 flex-shrink-0 text-white/40 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
     cube: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="1.8" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path stroke-width="1.8" stroke-linejoin="round" d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
     tag: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="1.8" stroke-linejoin="round" d="M3 12V4a1 1 0 011-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg>',
     key: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" stroke-width="1.8"/><path stroke-width="1.8" stroke-linecap="round" d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
@@ -66,15 +66,16 @@ export function chip(value, { href, keep = 8, full = false, className = '' } = {
     }
     const v = String(value);
     const text = escapeHtml(full ? v : shorten(v, keep));
+    // dir="ltr": a key, a hash or an address reads left to right on a right-to-left page too.
     const body = href
-        ? `<a href="${escapeHtml(href)}" data-link class="hover:text-purple-200 text-purple-300 transition-colors">${text}</a>`
-        : `<span>${text}</span>`;
+        ? `<a href="${escapeHtml(href)}" data-link dir="ltr" class="hover:text-purple-200 text-purple-300 transition-colors">${text}</a>`
+        : `<span dir="ltr">${text}</span>`;
     return `<span class="value-chip font-mono ${full ? 'break-all' : 'whitespace-nowrap'} ${className}" title="${escapeHtml(v)}">${body}` +
         `<button type="button" class="copy-btn" data-copy="${escapeHtml(v)}" aria-label="${escapeHtml(t('common.copy'))}" title="${escapeHtml(t('common.copy'))}">${ICONS.copy}</button></span>`;
 }
 
 export function nameLink(name, className = '') {
-    return `<a href="/name/${escapeHtml(encodeURIComponent(name))}" data-link class="font-semibold text-white hover:text-purple-200 transition-colors ${className}">${escapeHtml(name)}</a>`;
+    return `<a href="/name/${escapeHtml(encodeURIComponent(name))}" data-link dir="ltr" class="font-semibold text-white hover:text-purple-200 transition-colors ${className}">${escapeHtml(name)}</a>`;
 }
 
 /** A block height and its link. The height is the indexer's, so it is escaped like any of its values. */
@@ -148,15 +149,15 @@ export function activityRows(rows, { hideName = false, fresh = new Set() } = {})
             ${hideName ? '' : `<td>${nameLink(r.domain_name)}</td>`}
             <td>${owner}</td>
             <td>${target}</td>
-            <td class="text-right">${timeCell(r.domain_ts, { wrap: true })}</td>
+            <td class="text-end">${timeCell(r.domain_ts, { wrap: true })}</td>
         </tr>`;
     }).join('');
-    // The time goes under the operation, to the right, when the two do not fit side by side (a
+    // The time goes under the operation, to the end, when the two do not fit side by side (a
     // phone, a long name of the operation or of the time in some languages).
     const cards = rows.map((r) => `<div class="activity-card glass rounded-2xl p-4 space-y-2.5 ${fresh.has(rowKey(r)) ? 'row-fresh' : ''}">
             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <a href="/tx/${escapeHtml(r.domain_tx)}" data-link>${opBadge(r.op)}</a>
-                <span class="ml-auto">${timeCell(r.domain_ts)}</span>
+                <span class="ms-auto">${timeCell(r.domain_ts)}</span>
             </div>
             ${hideName ? '' : `<div class="text-lg">${nameLink(r.domain_name)}</div>`}
             ${priceCell(r) ? `<div>${priceCell(r)}</div>` : ''}
@@ -176,7 +177,7 @@ export function activityFrame(id, { hideName = false } = {}) {
             <div class="overflow-x-auto">
                 <table class="activity-table w-full text-sm">
                     <thead><tr>
-                        ${th('col.block')}${th('col.block_hash')}${th('col.operation')}${hideName ? '' : th('col.name')}${th('col.owner')}${th('col.destination')}${th('col.time', 'text-right')}
+                        ${th('col.block')}${th('col.block_hash')}${th('col.operation')}${hideName ? '' : th('col.name')}${th('col.owner')}${th('col.destination')}${th('col.time', 'text-end')}
                     </tr></thead>
                     <tbody id="${id}-rows"></tbody>
                 </table>

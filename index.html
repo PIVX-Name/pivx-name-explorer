@@ -66,7 +66,7 @@
           "name": "PIVX Name Explorer",
           "description": "Explore the PIVX Name registry: every name, owner key, destination address and change, block by block, with each name's proof checked against the chain.",
           "publisher": { "@id": "https://pivx.name/#organization" },
-          "inLanguage": ["en", "de", "es", "pt", "tr", "az", "ru", "be", "uk", "vi", "zh", "ko", "ja"],
+          "inLanguage": ["en", "de", "es", "pt", "tr", "az", "ru", "be", "uk", "ar", "fa", "vi", "zh", "ko", "ja"],
           "potentialAction": {
             "@type": "SearchAction",
             "target": { "@type": "EntryPoint", "urlTemplate": "https://explorer.pivx.name/search/{search_term_string}" },
@@ -120,7 +120,7 @@
                 </form>
             </div>
 
-            <nav class="ml-auto flex items-center gap-1 text-sm font-medium" aria-label="Main">
+            <nav class="ms-auto flex items-center gap-1 text-sm font-medium" aria-label="Main">
                 <a href="/" data-link data-nav class="nav-link" data-i18n="nav.explorer">Explorer</a>
                 <a href="/status" data-link data-nav class="nav-link" data-i18n="nav.status">Status</a>
             </nav>
@@ -133,9 +133,9 @@
 
     <footer class="glass mt-16 py-6 px-4 sm:px-6 relative">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <div class="text-white/60 text-center md:text-left">
+            <div class="text-white/60 text-center md:text-start">
                 &copy; <span id="year"></span> PIVX Name · <span data-i18n="footer.tagline">An open-source explorer of the PIVX Name registry</span>
-                <span id="appVersion" class="ml-1 text-white/30 font-mono text-xs"></span>
+                <span id="appVersion" class="ms-1 text-white/30 font-mono text-xs"></span>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-5 font-medium">
                 <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
@@ -145,7 +145,7 @@
                 </div>
                 <div class="lang-select">
                     <select id="langSelect" data-i18n-aria="footer.language"></select>
-                    <svg class="w-3.5 h-3.5 text-purple-300/60 absolute right-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <svg class="w-3.5 h-3.5 text-purple-300/60 absolute end-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
             </div>
         </div>

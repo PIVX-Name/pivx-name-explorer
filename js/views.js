@@ -4,7 +4,7 @@
 
 import * as api from './api.js';
 import { ANCHOR, COIN, LINKS, LIVE_REFRESH_MS, NAMES_PAGE_SIZE, PAGE_SIZE } from './config.js';
-import { currentLanguage, t, tHtml } from './i18n.js';
+import { currentLanguage, quoted, t, tHtml } from './i18n.js';
 import {
     activityFrame, activityRows, blockLink, chip, emptyState, errorState, errorText, externalUrl, field, ICONS,
     nameLink, OPS, opBadge, pageHead, sectionTitle, spinner, timeCell,
@@ -207,13 +207,13 @@ function savedFilter() {
 }
 
 /**
- * A figure of the home page: a tile from 640px, on a phone a row with the value right of its label,
+ * A figure of the home page: a tile from 640px, on a phone a row with the value after its label,
  * and under it when the two do not fit. Two tiles a row left a phone too little room for the block
  * height, and for a label of one long word some languages have ("Синхронизирован").
  */
 function statCard(icon, labelKey, valueHtml, href = null) {
     const inner = `<div class="flex items-center gap-2 text-white/50 text-xs font-semibold uppercase tracking-wider">${icon}<span>${escapeHtml(t(labelKey))}</span></div>
-            <div class="ml-auto sm:ml-0 sm:mt-2 text-right sm:text-left text-xl sm:text-2xl font-bold tracking-tight">${valueHtml}</div>`;
+            <div class="ms-auto sm:ms-0 sm:mt-2 text-end sm:text-start text-xl sm:text-2xl font-bold tracking-tight">${valueHtml}</div>`;
     const cls = 'stat-card glass rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:block';
     return href
         ? `<a href="${href}" data-link class="${cls} hover:bg-white/10 transition-colors">${inner}</a>`
@@ -341,7 +341,7 @@ function verifyBox(state, answer, result = {}) {
                     <dt class="opacity-60">${escapeHtml(t('verify.root'))}</dt><dd>${chip(root, { keep: 10 })}</dd>
                     ${cpHtml ? `<dt class="opacity-60">${escapeHtml(t('verify.checkpoint'))}</dt><dd>${cpHtml}</dd>` : ''}
                     ${result.block ? `<dt class="opacity-60">${escapeHtml(t('verify.evm_block'))}</dt><dd class="font-mono">${escapeHtml(formatInt(result.block))}</dd>` : ''}
-                    <dt class="opacity-60">${escapeHtml(t('verify.contract'))}</dt><dd><a class="ext-link" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 10) + '…' + ANCHOR.contract.slice(-8))} ${ICONS.external}</a></dd>
+                    <dt class="opacity-60">${escapeHtml(t('verify.contract'))}</dt><dd><a class="ext-link" dir="ltr" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 10) + '…' + ANCHOR.contract.slice(-8))} ${ICONS.external}</a></dd>
                 </dl>
                 ${state !== 'checking' && state !== 'verified' ? `<button type="button" data-reverify class="btn-glass mt-3 text-xs">${escapeHtml(t('verify.again'))}</button>` : ''}
             </div>
@@ -352,10 +352,10 @@ export async function nameView(view, { value }, ctx) {
     const name = value.toLowerCase();
     setPageMeta({ subject: name, description: t('seo.name', { name }), path: '/name/' + encodeURIComponent(name), index: isName(name) });
     if (!isName(name)) {
-        view.innerHTML = pageHead('kind.name', ICONS.tag, escapeHtml(name)) + emptyState(escapeHtml(t('name.invalid')));
+        view.innerHTML = pageHead('kind.name', ICONS.tag, `<bdi>${escapeHtml(name)}</bdi>`) + emptyState(escapeHtml(t('name.invalid')));
         return;
     }
-    view.innerHTML = `${pageHead('kind.name', ICONS.tag, `<span class="name-title">${escapeHtml(name)}</span> <span id="nameStatus" class="align-middle"></span>`)}
+    view.innerHTML = `${pageHead('kind.name', ICONS.tag, `<span class="name-title" dir="ltr">${escapeHtml(name)}</span> <span id="nameStatus" class="align-middle"></span>`)}
         <div id="nameState" class="grid grid-cols-1 lg:grid-cols-[1fr,380px] gap-4 sm:gap-6 mb-12">${spinner()}</div>
         <section>${sectionTitle('name.history')}<div id="nameActivity"></div></section>`;
     mountActivity(view.querySelector('#nameActivity'), 'name',
@@ -507,8 +507,8 @@ export async function blockView(view, { value }, ctx) {
     });
     // nofollow: most blocks change no name, and a crawler is not sent walking through all of them.
     const nav = byHeight ? `<div class="flex items-center gap-2">
-            ${height > 0 ? `<a href="/block/${height - 1}" data-link rel="nofollow" class="btn-glass text-xs">← ${escapeHtml(formatInt(height - 1))}</a>` : ''}
-            <a href="/block/${height + 1}" data-link rel="nofollow" class="btn-glass text-xs">${escapeHtml(formatInt(height + 1))} →</a></div>` : '';
+            ${height > 0 ? `<a href="/block/${height - 1}" data-link rel="nofollow" class="btn-glass text-xs"><span class="rtl-flip">←</span> ${escapeHtml(formatInt(height - 1))}</a>` : ''}
+            <a href="/block/${height + 1}" data-link rel="nofollow" class="btn-glass text-xs">${escapeHtml(formatInt(height + 1))} <span class="rtl-flip">→</span></a></div>` : '';
     view.innerHTML = `${pageHead('kind.block', ICONS.cube, byHeight ? escapeHtml(formatInt(height)) : chip(v, { full: true, className: 'chip-lg' }),
         '<span id="blockSub"></span>')}
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -606,7 +606,7 @@ export async function txView(view, { value }, ctx) {
 export async function searchView(view, { value }, ctx) {
     const q = value.toLowerCase();
     setPageMeta({ subject: t('search.title'), description: t('seo.search'), path: '/search/' + encodeURIComponent(q), index: false });
-    view.innerHTML = `${pageHead('search.title', ICONS.search, `“${escapeHtml(q)}”`)}
+    view.innerHTML = `${pageHead('search.title', ICONS.search, quoted(`<bdi>${escapeHtml(q)}</bdi>`))}
         <div class="max-w-3xl mb-8">${searchForm('pageSearch', false)}</div><div id="searchResults">${spinner()}</div>`;
     const form = view.querySelector('#pageSearch');
     form.querySelector('input').value = q;
@@ -649,7 +649,7 @@ export async function searchView(view, { value }, ctx) {
                 <span class="result-icon">${icon[r.type] ?? ICONS.tag}</span>
                 <span class="min-w-0">
                     <span class="block text-xs uppercase tracking-wider text-white/50">${escapeHtml(t('kind.' + r.type))}</span>
-                    <span class="block font-semibold ${r.type === 'name' ? '' : 'font-mono'} truncate">${escapeHtml(r.type === 'name' || r.type === 'block' && /^\d+$/.test(r.value) ? r.value : r.value.slice(0, 16) + '…' + r.value.slice(-12))}</span>
+                    <span class="block font-semibold ${r.type === 'name' ? '' : 'font-mono'} truncate"><span dir="ltr">${escapeHtml(r.type === 'name' || r.type === 'block' && /^\d+$/.test(r.value) ? r.value : r.value.slice(0, 16) + '…' + r.value.slice(-12))}</span></span>
                     <span class="block text-sm text-white/60">${detail(r)}</span>
                 </span>
             </a>`).join('')}</div>`;
@@ -726,7 +726,7 @@ export async function statusView(view, params, ctx) {
                     ${field('status.epoch', `<span class="font-mono">${escapeHtml(String(info.anchored_epoch))}</span>`)}
                     ${field('status.names', escapeHtml(formatInt(info.domains_count)))}
                 </div>
-                ${field('status.zones', (info.zones || []).map((z) => `<span class="pill pill-muted mr-1">.${escapeHtml(z)}</span>`).join(''))}
+                ${field('status.zones', (info.zones || []).map((z) => `<span class="pill pill-muted me-1" dir="ltr">.${escapeHtml(z)}</span>`).join(''))}
                 ${info.registrar_address ? field('status.registrar', chip(info.registrar_address, { keep: 12 })) : ''}
                 ${info.registrar_viewing_key ? field('status.viewing_key', chip(info.registrar_viewing_key, { keep: 12 })) : ''}
             </dl>
@@ -738,7 +738,7 @@ export async function statusView(view, params, ctx) {
         chainEl.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-5"><h2 class="text-lg font-semibold">${escapeHtml(t('status.chain'))}</h2>
             <span class="pill pill-muted">${escapeHtml(ANCHOR.chainName)}</span></div>
             <dl class="space-y-4">
-                ${field('verify.contract', `<a class="ext-link font-mono" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 12) + '…' + ANCHOR.contract.slice(-10))} ${ICONS.external}</a>`)}
+                ${field('verify.contract', `<a class="ext-link font-mono" dir="ltr" href="${escapeHtml(ANCHOR.contractUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ANCHOR.contract.slice(0, 12) + '…' + ANCHOR.contract.slice(-10))} ${ICONS.external}</a>`)}
                 ${inner}
             </dl>`;
     };

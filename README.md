@@ -118,7 +118,7 @@ requests (`Access-Control-Allow-Origin`), as the indexer's own nginx configurati
 | `js/seo.js` | Each page's title, description, canonical address and robots, in the visitor's language |
 | `js/api.js` | The indexer's API |
 | `js/verify.js` | The proof and the on-chain check |
-| `js/i18n.js`, `lang/` | Translations, 13 languages |
+| `js/i18n.js`, `lang/` | Translations, 15 languages (Arabic and Persian right to left) |
 | `js/config.js` | What a deployment may change |
 | `js/util.js`, `js/version.js` | Small helpers; the version |
 | `js/dev-mock.js` | Test data for development, loaded only with `?mock=1` on a local copy; the site does not serve it |

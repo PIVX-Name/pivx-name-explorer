@@ -48,6 +48,10 @@ describe('the language files', () => {
                 assert.equal(typeof text, 'string', key);
                 assert.notEqual(text.trim(), '', key);
                 assert.deepEqual(placeholders(text), placeholders(english[key]), key);
+                if (i18n.RTL_LANGUAGES.includes(code)) {
+                    // A zone's dot after a space reads on the wrong side of it there: U+200E holds it.
+                    assert.ok(!/(^|\s)\.[a-z]/.test(text), `${key}: a zone without U+200E before its dot`);
+                }
                 if (english[key].includes('PIVX Name')) {
                     assert.ok(text.includes('PIVX Name'), `${key} lost "PIVX Name"`);
                 }
@@ -99,5 +103,25 @@ describe('t and tHtml', () => {
             'Nothing found for “&lt;img src=x onerror=alert(1)&gt;”.');
         assert.equal(i18n.tHtml('name.free', { name: { html: '<b>a.pivx</b>' } }),
             '<b>a.pivx</b> is not registered. It can be yours.');
+    });
+
+    it('turns the page round for Arabic and Persian, and isolates each value in them', async () => {
+        assert.deepEqual(i18n.RTL_LANGUAGES, ['ar', 'fa']);
+        for (const code of i18n.RTL_LANGUAGES) {
+            await use(code);
+            assert.equal(document.documentElement.dir, 'rtl');
+            assert.equal(document.documentElement.lang, code);
+            assert.equal(i18n.isRtl(), true);
+            // Left alone, "12345.pivx" would read "pivx.12345" in a right-to-left sentence.
+            assert.ok(i18n.t('tx.summary.REG', { name: '12345.pivx' }).includes('\u206812345.pivx\u2069'), code);
+            assert.ok(i18n.tHtml('search.nothing', { text: '<b>' }).includes('«\u2068&lt;b&gt;\u2069»'), code);
+            assert.ok(i18n.tHtml('name.free', { name: { html: '<b>a.pivx</b>' } }).startsWith('\u2068<b>a.pivx</b>\u2069'), code);
+            assert.equal(i18n.quoted('a'), '«a»');
+        }
+        await use('de');
+        assert.equal(document.documentElement.dir, 'ltr');
+        assert.equal(i18n.isRtl(), false);
+        assert.equal(i18n.t('tx.summary.BUY', { name: 'a.pivx' }), 'a.pivx wurde seinem Besitzer abgekauft.');
+        assert.equal(i18n.quoted('a'), '“a”');
     });
 });

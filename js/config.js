@@ -12,7 +12,9 @@ export const INDEXERS = [
 
 // The anchor contract every checkpoint root is posted to. A name's proof is checked against a root
 // the contract accepted, read from several public endpoints at once: `minAgree` of them must give
-// the same answer, so no single endpoint decides what the chain says (see js/verify.js).
+// the same answer, so no single endpoint decides what the chain says (see js/verify.js). Three of
+// the eight: two endpoints giving the same wrong answer still cannot decide it, and a check still
+// goes through with five of them down.
 export const ANCHOR = {
     chainName: 'BNB Smart Chain',
     chainId: 56,
@@ -28,7 +30,7 @@ export const ANCHOR = {
         'https://public-bsc.nownodes.io',
         'https://rpc-bsc.48.club',
     ],
-    minAgree: 2,
+    minAgree: 3,
 };
 
 // The PIVX network: the prefix of its Sapling addresses, and a block explorer for its blocks and

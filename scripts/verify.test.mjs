@@ -197,14 +197,15 @@ function fakeEndpoints(answer) {
 describe('the anchor contract through the endpoints', () => {
     afterEach(() => mock.restoreAll());
 
-    it('has a sane configuration: distinct endpoints, enough of them for the quorum', () => {
+    it('has a sane configuration: distinct endpoints, three of which must agree', () => {
         assert.equal(new Set(ANCHOR.rpcs).size, ANCHOR.rpcs.length);
-        assert.ok(ANCHOR.minAgree >= 2 && ANCHOR.minAgree <= ANCHOR.rpcs.length);
+        assert.equal(ANCHOR.minAgree, 3);
+        assert.ok(ANCHOR.minAgree <= ANCHOR.rpcs.length);
         assert.match(ANCHOR.contract, /^0x[0-9a-f]{40}$/);
     });
 
-    it('pins the block at the second highest height reported', async () => {
-        const heights = [100, 105, 103, null, 99];
+    it('pins the block at the third highest height reported', async () => {
+        const heights = [100, 109, 103, null, 99, 107, 101];
         fakeEndpoints((url) => {
             const h = heights[ANCHOR.rpcs.indexOf(url)];
             if (typeof h !== 'number') {
@@ -212,13 +213,15 @@ describe('the anchor contract through the endpoints', () => {
             }
             return '0x' + h.toString(16);
         });
-        // 105 may be one endpoint from the future: the second highest is the one at least two reached.
+        // 109 and 107 may be two endpoints from the future: the third highest is the one at least
+        // three reached.
         assert.equal(await pinnedBlock(), 103);
     });
 
     it('cannot pin a block when fewer endpoints answer than must agree', async () => {
+        // One short of the quorum: the first minAgree - 1 answer, every other one is down.
         fakeEndpoints((url) => {
-            if (url !== ANCHOR.rpcs[0]) {
+            if (ANCHOR.rpcs.indexOf(url) >= ANCHOR.minAgree - 1) {
                 throw new Error('down');
             }
             return '0x10';
@@ -248,6 +251,17 @@ describe('the anchor contract through the endpoints', () => {
         const answers = [word(1), word(0), word(0)];
         fakeEndpoints((url) => answers[ANCHOR.rpcs.indexOf(url)] ?? word(0));
         assert.equal(await isRootValid(ROOT, 7), false);
+    });
+
+    it('does not settle on fewer agreeing answers than must agree', async () => {
+        const calls = fakeEndpoints((url) => {
+            if (ANCHOR.rpcs.indexOf(url) >= ANCHOR.minAgree - 1) {
+                throw new Error('down');
+            }
+            return word(1);
+        });
+        await assert.rejects(isRootValid(ROOT, 7), (e) => e instanceof QuorumError && e.transient === true);
+        assert.equal(calls.length, ANCHOR.rpcs.length);
     });
 
     it('refuses endpoints that never agree', async () => {

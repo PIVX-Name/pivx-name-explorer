@@ -40,7 +40,7 @@ the browser:
    `pins_core`, the library of the registry's proof circuit), and
 2. that root must be the one the anchor contract on BNB Smart Chain holds now (`currentRoot`,
    with `verifyRootValidity` for the PIVX block of its checkpoint), read from eight public
-   endpoints, two of which must give the same answer, at a block at least two of them have
+   endpoints, three of which must give the same answer, at a block at least three of them have
    reached.
 
 Only then does the page say **Verified on-chain**: the name as of the last checkpoint. The

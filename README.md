@@ -1,5 +1,7 @@
 # PIVX Name Explorer
 
+[![Verify live site](https://github.com/PIVX-Name/pivx-name-explorer/actions/workflows/verify-live.yml/badge.svg)](https://github.com/PIVX-Name/pivx-name-explorer/actions/workflows/verify-live.yml)
+
 The explorer of the [PIVX Name](https://pivx.name) registry, as a block explorer is for a chain:
 every name, the owner key that holds it, the shielded address it points at, and every change of
 it, block by block. An owner key holds names the way a wallet holds coins, so it has a page of its
@@ -70,6 +72,8 @@ python3 tools/verify.py
 
 `tools/verify.py` downloads every file of the site and compares SHA-256 hashes with the checkout.
 It needs only Python 3.8+.
+The [Verify live site](https://github.com/PIVX-Name/pivx-name-explorer/actions/workflows/verify-live.yml) workflow
+runs the same check every day.
 
 ## Run your own copy
 

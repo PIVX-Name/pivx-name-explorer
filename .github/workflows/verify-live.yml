@@ -1,7 +1,7 @@
 # Compares the live site with the release tag it says it runs (its /version.json), file by
-# file, with tools/verify.py. Runs daily and on demand; the logs are public, so anyone can
-# see the result. GitHub pauses scheduled workflows after 60 days without a commit: if that
-# happens, re-enable it in the Actions tab.
+# file, with tools/verify.py; that tag must be the newest release. Runs daily and on demand;
+# the logs are public, so anyone can see the result. GitHub pauses scheduled workflows after
+# 60 days without a commit: if that happens, re-enable it in the Actions tab.
 name: Verify live site
 
 on:
@@ -24,7 +24,21 @@ jobs:
       - name: Check out the tag the site runs
         run: |
           version=$(curl -fsS https://explorer.pivx.name/version.json | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])')
+          # A release number, and a tag of this repository: git takes any revision here (1.0.5~2,
+          # a branch), and a site serving the files of one passed. Checked before the value is
+          # printed, as it comes from the site.
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+             ! git rev-parse -q --verify "refs/tags/v$version^{commit}" >/dev/null; then
+            echo "::error::The site's version.json names no release tag of this repository."
+            exit 1
+          fi
           echo "The site runs $version"
+          # And the newest release: an older one served again passed file by file as well.
+          newest=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+          if [ "v$version" != "$newest" ]; then
+            echo "::error::The site runs v$version, not the newest release, $newest."
+            exit 1
+          fi
           git checkout --quiet "v$version"
 
       - name: Compare every file

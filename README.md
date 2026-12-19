@@ -73,7 +73,7 @@ python3 tools/verify.py
 `tools/verify.py` downloads every file of the site and compares SHA-256 hashes with the checkout.
 It needs only Python 3.8+.
 The [Verify live site](https://github.com/PIVX-Name/pivx-name-explorer/actions/workflows/verify-live.yml) workflow
-runs the same check every day.
+runs the same check every day, and fails when the site does not run the newest release.
 
 ## Run your own copy
 
